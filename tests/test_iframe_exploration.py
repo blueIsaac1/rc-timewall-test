@@ -14,6 +14,7 @@ A rede é registrada sem corpo, sem headers e sem valores de query string.
 """
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -128,7 +129,7 @@ def run_iframe_exploration():
 
             page.screenshot(path=os.path.join(SCREENSHOTS_DIR, "14_iframe_main_page.png"), full_page=True)
 
-            frames = [{"name": f.name, **sanitize_url(f.url)} for f in page.frames if f.url]
+            frames = [{"name": re.sub(r"\?.*", "", f.name), **sanitize_url(f.url)} for f in page.frames if f.url]
             print(f"[INFO] Frames na página: {len(frames)}")
 
             frame = wait_timewall_frame(page)

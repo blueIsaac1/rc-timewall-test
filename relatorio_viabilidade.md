@@ -16,7 +16,9 @@
 | **Login obrigatório** | ✅ Sim |
 | **Clique em oferta funciona** | ✅ Sim — abre site externo (CPX Research) |
 | **Recompensa creditada automaticamente** | ❌ Não — depende de verificação externa |
-| **Anti-bot detectado** | ⚠️ Possível (iframe walletconnect, tracking Tokenstorm) |
+| **Iframe do timewall** | `timewall.io` dentro de `rollercoin.com/pt/iframe`; mapeado só lendo (Fases 5 e 6) |
+| **Anti-bot detectado** | ✅ Confirmado: Cloudflare (desafio JS e Turnstile), Verisoul, reCAPTCHA e coleta de comportamento |
+| **Abas Clicks** | 🔒 A listagem exige o Turnstile ("Confirme que é humano") antes de aparecer; automação fora do escopo (anúncio pago) |
 | **Viabilidade de automação completa** | 🔴 **Baixa** (exige interação em site de terceiros) |
 
 
@@ -132,9 +134,31 @@ with sync_playwright() as p:
 
 ---
 
+## 🗺️ Estrutura do Timewall (Fases 5 e 6, 2026-12-16)
+
+Mapeamento só de leitura: nenhuma oferta, botão ou captcha foi clicado ou resolvido. Os dados vêm de `artifacts/screenshots/iframe_mapping.json` e de `timewall_<secao>_mapping.json`.
+
+| Seção | Card | Itens | O que cada item mostra | Defesas na página |
+|-------|------|-------|------------------------|-------------------|
+| `/featured` | carrosséis + bloco de click | 15 surveys, 30 tasks, 15 games, 1 click | resumo das demais seções | Cloudflare (desafio JS), Verisoul, comportamento, sessão |
+| `/surveys` | `.featured-survey-card` | 53 | recompensa (ex.: 0,31–0,58 RLT), duração (6–21 min), selo BEST, "Start Survey" | reCAPTCHA, Verisoul, comportamento |
+| `/tasks` | `.task-card` | 50 | título da oferta, tempo estimado, prazo de crédito (1 h a 6 dias), recompensa (ex.: 0,09–0,25 RLT); filtros multiselect | reCAPTCHA, Verisoul, comportamento |
+| `/games` | `.featured-game-card` | 12 | nome do jogo, recompensa (ex.: 28–113 RLT), filtro de plataforma (rádio) | reCAPTCHA, Verisoul, comportamento |
+| `/clicks` | — | — | **listagem bloqueada pelo Turnstile** até a pessoa confirmar que é humana | **Turnstile + desafio JS do Cloudflare**, reCAPTCHA, Verisoul, comportamento |
+| `/bonus-clicks` | card único | 1 | bônus a cada 2 h, liberado só após um mínimo de ganhos nos últimos 7 dias (barra de progresso, ex.: 12%) | reCAPTCHA, Verisoul, comportamento |
+
+**Leituras principais**
+- Surveys, tasks e games levam a provedores externos ("Start Survey"/"Start Offer"/"EARN"). A recompensa depende de o provedor validar a conclusão, como já tinha aparecido no CPX (Fase 4).
+- As tasks informam prazo de crédito de até 6 dias, o que confirma que a validação é **atrasada** e feita do lado do provedor.
+- `/clicks` é a única seção com Turnstile antes da listagem: o timewall coloca a barreira mais forte justamente na oferta de anúncio pago por visualização. Neste projeto, as abas de click ficaram só na leitura da página aberta; o fluxo de clique e validação não foi analisado.
+- Endpoints de leitura vistos (sem corpo nem parâmetros): `ajax.timewall.io` (`campaigns`, `wallet`, `gifts/has-gift`, `mailbox/*`, `special-tasks/access`) e `api.timewall.io/get-surveys`.
+- Resumo por camada e por seção: `python tests/analyze_defenses.py` → `artifacts/screenshots/defenses_summary.json`.
+
+---
+
 ## 🛡️ Como a Proteção Funciona
 
-Esta seção descreve, no nível conceitual, como sites de clique pago e offerwalls costumam separar uma pessoa de um robô. Ela liga cada camada ao que o mapeamento só de leitura observou na rede do timewall (Fase 5, 2026-12-16). O fluxo específico de clique e validação do timewall **não** foi analisado, porque está fora do escopo do estudo.
+Esta seção descreve, no nível conceitual, como sites de clique pago e offerwalls costumam separar uma pessoa de um robô. Ela liga cada camada ao que o mapeamento só de leitura observou na rede do timewall (Fases 5 e 6, 2026-12-16). O fluxo específico de clique e validação do timewall **não** foi analisado, porque está fora do escopo do estudo.
 
 ### 1. Fluxo típico de clique pago
 - **Emissão:** o clique gera no servidor um registro ou token de uso único, ligado ao usuário, à campanha, ao IP e ao horário.
@@ -150,7 +174,7 @@ Esta seção descreve, no nível conceitual, como sites de clique pago e offerwa
 | Dispositivo e conta (Verisoul) | Impressão digital do aparelho, multi-conta, VPN/proxy/emulador, contas ligadas | ✅ `POST timewall.io/users/verisoul-auth` |
 | Comportamento | Trajetória do mouse, distribuição de tempos, rolagem, foco e troca de aba | ✅ `v2.timewall.io` (`bhve.js`, `/collect`, `/s/c`) |
 | Sessão no servidor | Validade da sessão a cada página | ✅ `timewall.io/users/session-check` |
-| Captcha | Desafio explícito ao usuário | ➖ não apareceu no carregamento |
+| Captcha | Desafio explícito ao usuário | ✅ reCAPTCHA em todas as seções; **Turnstile** bloqueando a listagem da `/clicks` |
 | Depois do fato | Qualidade das conversões, estornos, banimento em lote | ➖ não aparece na rede (é processado depois) |
 
 A classificação sai automaticamente nas rodadas: cada `*_mapping.json` traz a chave `defenses`, e `python tests/analyze_defenses.py` consolida tudo em `artifacts/screenshots/defenses_summary.json`.

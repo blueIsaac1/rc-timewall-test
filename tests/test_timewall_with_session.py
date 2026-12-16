@@ -4,6 +4,7 @@ Fase 2c — Timewall com Sessão Salva (storage_state)
 import os
 import sys
 import json
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -15,6 +16,21 @@ from config import (
     TIMEWALL_URL, SELECTORS,
 )
 
+
+
+LOGIN_WAIT_SECONDS = 300
+
+
+def wait_for_login(page):
+    """Espera a URL sair do /sign-in (login concluído no navegador), sem precisar de ENTER."""
+    deadline = time.time() + LOGIN_WAIT_SECONDS
+    while time.time() < deadline:
+        url = page.url.lower()
+        if "sign-in" not in url and "login" not in url:
+            return True
+        page.wait_for_timeout(2000)
+    print("[AVISO] Tempo de login esgotado.")
+    return False
 
 
 def ensure_dirs():
@@ -62,8 +78,10 @@ def run_with_session():
             print("\n" + "="*60)
             print("AGUARDANDO LOGIN MANUAL")
             print("="*60)
-            print("Faça login no navegador, depois volte aqui e pressione ENTER.")
-            input(">>> Pressione ENTER após concluir o login...")
+            print(f"Faça login no navegador (o código chega por e-mail). Aguardo até {LOGIN_WAIT_SECONDS // 60} min.")
+            if sys.stdin.isatty():
+                print("(ou pressione ENTER aqui quando terminar)")
+            wait_for_login(page)
 
             page.wait_for_timeout(3000)
             url = page.url
@@ -150,8 +168,12 @@ def run_with_session():
         context.tracing.stop(path=trace_path)
         print(f"[INFO] Trace salvo em: {trace_path}")
 
-        print("\n[INFO] Pressione ENTER para fechar o navegador...")
-        input(">>> ")
+        if sys.stdin.isatty():
+            print("\n[INFO] Pressione ENTER para fechar o navegador...")
+            try:
+                input(">>> ")
+            except EOFError:
+                pass
         browser.close()
         print("\n[INFO] Concluído.")
 

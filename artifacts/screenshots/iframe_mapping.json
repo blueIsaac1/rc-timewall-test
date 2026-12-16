@@ -30,7 +30,7 @@
       "query_params": []
     },
     {
-      "name": "twentry|https://timewall.io/users/login?oid=be455c99775e8768&uid=6b1c5303dad6866007c63b91",
+      "name": "twentry|https://timewall.io/users/login",
       "host": "timewall.io",
       "path": "/featured",
       "query_params": [

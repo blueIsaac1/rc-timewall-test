@@ -14,9 +14,10 @@ Escopo atual: **mapear o iframe do timewall.io, só lendo** (sem clicar em ofert
 | `tests/test_taskwall_routes.py` | 3b | ✅ | Percorre as rotas do taskwall e a rede |
 | `tests/test_pof_click_offer.py` | 4 | ✅ legado | Prova de conceito antiga: clica em COMEÇAR e registra a aba do CPX (fora do escopo atual, não evoluir) |
 | `tests/test_iframe_exploration.py` | 5 | ✅ validado ao vivo em 2026-12-16 | Mapeia o iframe do timewall.io só lendo e grava `artifacts/screenshots/iframe_mapping.json` |
-| `tests/test_timewall_sections.py` | 6 | 🆕 validado offline; aguarda rodada ao vivo com sessão válida | Mapeia /surveys, /tasks, /games, /clicks e /bonus-clicks só lendo e grava `timewall_<secao>_mapping.json`; nas abas de click, só a listagem (sem clique e sem analisar o fluxo de validação) |
+| `tests/test_timewall_sections.py` | 6 | ✅ validado ao vivo em 2026-12-16 (5 seções) | Mapeia /surveys, /tasks, /games, /clicks e /bonus-clicks só lendo e grava `timewall_<secao>_mapping.json`; nas abas de click, só a listagem (sem clique e sem analisar o fluxo de validação) |
 
-| `tests/analyze_taskwall.py` | — | ✅ | Analisa o HTML salvo do taskwall |
+| `tests/analyze_taskwall.py` | — | ✅ | Analisa o HTML salvo do taskwall |
+
 | `tests/analyze_defenses.py` | — | ✅ | Consolida as camadas de defesa (chave `defenses` dos `*_mapping.json`) em `defenses_summary.json` |
 
 Código comum: `config.py` (caminhos absolutos a partir da raiz, URLs, seletores) e `tests/helpers/session.py` (`open_context`, `close_context`, `ensure_dirs`, `session_expired`) e `tests/helpers/timewall.py` (`sanitize_url`, `wait_timewall_frame`, `list_buttons`, `network_collector`).
@@ -112,8 +113,7 @@ selectors_iframe = {
 - A rede é registrada sem corpo, sem headers e sem valores de query string.
 
 ## 💡 Próximos passos
-1. Rodar `python tests/test_timewall_sections.py` (Fase 6) e revisar os `timewall_<secao>_mapping.json`. Nas abas Clicks, só a listagem: clicar é visualização paga por anunciante e fica fora do escopo.
-2. Documentar no `relatorio_viabilidade.md` a estrutura do iframe: tipos de oferta, campos e endpoints de leitura.
+1. Estudo de viabilidade concluído. O relatório tem a estrutura completa (seção "Estrutura do Timewall") e as camadas de proteção. A `/clicks` exige o Turnstile antes de mostrar a listagem, e a automação de click continua fora do escopo.
 
 ## 📜 Histórico
 1. **Fase 1:** setup do Playwright. O iframe redireciona para o login.

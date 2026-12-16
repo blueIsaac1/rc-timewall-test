@@ -13,6 +13,7 @@ por anunciante, e automação geraria tráfego falso. O fluxo de clique não é 
 """
 import json
 import os
+import re
 import sys
 from urllib.parse import urlsplit, urlunsplit
 
@@ -72,11 +73,17 @@ SECTION_JS = r"""
   const classFreq = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 30)
     .map(([cls, count]) => ({ cls, count }));
 
-  // Container de card: classe repetida (>=3) cujo elemento tem texto e não contém outro da mesma classe
-  const cardClass = (classFreq.find(({ cls, count }) => count >= 3 && /card|offer|item/i.test(cls)
-    && [...main.querySelectorAll("." + CSS.escape(cls))].every(el => !el.querySelector("." + CSS.escape(cls))))
-    || {}).cls || null;
-  const cards = cardClass ? [...main.querySelectorAll("." + CSS.escape(cardClass))].filter(visible) : [];
+  // Container de card: classe repetida (>=3), sem aninhar a mesma classe; prefere "*-card"/"card"
+  const notNested = cls => [...main.querySelectorAll("." + CSS.escape(cls))]
+    .every(el => !el.querySelector("." + CSS.escape(cls)));
+  const rank = cls => /(^|-)card$/i.test(cls) ? 0 : /card/i.test(cls) ? 1 : /offer/i.test(cls) ? 2 : 3;
+  const cardClass = (classFreq
+    .filter(({ cls, count }) => count >= 3 && /card|offer|item/i.test(cls) && notNested(cls))
+    .sort((a, b) => rank(a.cls) - rank(b.cls) || b.count - a.count)[0] || {}).cls || null;
+  let cards = cardClass ? [...main.querySelectorAll("." + CSS.escape(cardClass))].filter(visible) : [];
+  // Página de card único (ex.: /clicks): amostra os .uk-card visíveis
+  const singleCard = !cards.length;
+  if (singleCard) cards = [...main.querySelectorAll(".uk-card")].filter(visible);
   const samples = cards.slice(0, sample).map(el => ({
     lines: txt(el).split("\n").map(s => short(s.trim(), 80)).filter(Boolean).slice(0, 8),
     buttons: [...el.querySelectorAll("button, a, [role='button']")].map(b => short(txt(b), 30)).filter(Boolean),
@@ -86,7 +93,8 @@ SECTION_JS = r"""
     .filter(visible).map(a => short(txt(a), 160)).filter(Boolean).slice(0, 10);
 
   return { title: document.title, headings, tabs, fields, tables, classFreq,
-           cardClass, cardCount: cards.length, samples, alerts };
+           cardClass: singleCard ? null : cardClass, cardCount: singleCard ? 0 : cards.length,
+           singleCard, samples, alerts };
 }
 """
 
@@ -102,7 +110,15 @@ def map_section(page, frame, path, network):
 
     start = len(network)
     print(f"\n[INFO] Seção {path}")
-    frame.goto(section_url(frame.url, path), wait_until="domcontentloaded")
+    for attempt in (1, 2):
+        try:
+            frame.goto(section_url(frame.url, path), wait_until="domcontentloaded")
+            break
+        except Exception as e:
+            if attempt == 2 or "interrupted" not in str(e):
+                raise
+            print("[AVISO] navegação interrompida por redirect do próprio iframe; tentando de novo.")
+            page.wait_for_timeout(3000)
     try:
         frame.wait_for_load_state("networkidle", timeout=15000)
     except Exception:
@@ -137,13 +153,13 @@ def map_section(page, frame, path, network):
 
     print(f"  títulos: {dom['headings'][:6]}")
     print(f"  abas/filtros: {dom['tabs'][:10]}")
-    print(f"  card: {dom['cardClass']} x{dom['cardCount']} | tabelas: {len(dom['tables'])} "
+    print(f"  card: {dom['cardClass'] or ('card único' if dom['singleCard'] else None)} x{dom['cardCount']} | tabelas: {len(dom['tables'])} "
           f"| campos: {len(dom['fields'])} | botões: {buttons['total']} | requisições: {len(requests)}")
     print(f"  defesas: {sorted(result['defenses'])}")
     print(f"  salvo em: {out}")
 
 
-def run_sections():
+def run_sections(sections=SECTIONS):
     network, on_response = network_collector()
     with sync_playwright() as p:
         browser, context, page = open_context(p)
@@ -161,14 +177,21 @@ def run_sections():
             if frame is None:
                 print(f"[ERRO] Nenhum frame de {TIMEWALL_DOMAIN} em {FRAME_WAIT_SECONDS}s.")
                 return
-            for path in SECTIONS:
+            try:  # o iframe se redireciona para /featured logo após abrir
+                frame.wait_for_url("**/featured**", timeout=20000)
+                frame.wait_for_load_state("domcontentloaded")
+            except Exception:
+                print("[AVISO] iframe não chegou em /featured em 20s; seguindo.")
+            for path in sections:
                 try:
                     map_section(page, frame, path, network)
-                except Exception as e:
-                    print(f"[ERRO] {path}: {e}")
+                except Exception as e:  # mensagem sem query string (tem uid/oid)
+                    msg = re.sub(r"\?[^\s\"']*", "?…", str(e).splitlines()[0])
+                    print(f"[ERRO] {path}: {type(e).__name__}: {msg}")
         finally:
             close_context(browser, context, trace_name="trace_sections", save_state=session_ok)
 
 
 if __name__ == "__main__":
-    run_sections()
+    # Opcional: só algumas seções, ex.: python tests/test_timewall_sections.py /surveys /clicks
+    run_sections([a for a in sys.argv[1:] if a in SECTIONS] or SECTIONS)

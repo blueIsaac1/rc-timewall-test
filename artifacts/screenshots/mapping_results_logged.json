@@ -3,41 +3,96 @@
   "title": "RollerCoin – Online Bitcoin Mining Simulator Game",
   "is_login_page": false,
   "selectors": {
-    "campaign_card": {
-      "selector": ".campaign-card, .offer-card, [data-testid='campaign-card']",
+    "click_card": {
+      "selector": ".click-campaign-card",
       "count": 0,
       "found": false
     },
-    "view_button": {
-      "selector": "button:has-text('VIEW'), button:has-text('Ver'), [data-testid='view-button']",
+    "click_title": {
+      "selector": ".click-campaign-card .click-title",
       "count": 0,
       "found": false
     },
-    "duration_text": {
-      "selector": "text=5 sec, text=seg, .duration, [data-testid='duration']",
+    "click_campaign_id": {
+      "selector": ".click-campaign-card .clickAdId",
       "count": 0,
       "found": false
     },
-    "reward_text": {
-      "selector": "text=RLT, .reward, [data-testid='reward']",
+    "click_reward": {
+      "selector": ".click-campaign-card .click-rate-text",
       "count": 0,
       "found": false
     },
-    "campaign_id": {
-      "selector": "text=Campaign ID:, [data-testid='campaign-id']",
+    "click_duration": {
+      "selector": ".click-campaign-card .clickTimer",
       "count": 0,
       "found": false
     },
-    "timewall_logo": {
-      "selector": "img[alt*='timewall'], img[alt*='Timewall'], .timewall-logo",
+    "click_view_button": {
+      "selector": ".click-campaign-card a.click-view-btn",
       "count": 0,
       "found": false
     },
-    "disclaimer": {
-      "selector": ".disclaimer, .disclaimer-text",
+    "clicks_unavailable": {
+      "selector": ".clicks-not-available",
+      "count": 0,
+      "found": false
+    },
+    "carousel_section": {
+      "selector": ".carousel-section",
+      "count": 0,
+      "found": false
+    },
+    "carousel_title": {
+      "selector": ".carousel-section .carousel-title",
+      "count": 0,
+      "found": false
+    },
+    "survey_card": {
+      "selector": ".featured-survey-card",
+      "count": 0,
+      "found": false
+    },
+    "survey_points": {
+      "selector": ".featured-survey-card-points-value",
+      "count": 0,
+      "found": false
+    },
+    "survey_time": {
+      "selector": ".featured-survey-card-time",
+      "count": 0,
+      "found": false
+    },
+    "game_card": {
+      "selector": ".featured-game-card",
+      "count": 0,
+      "found": false
+    },
+    "game_title": {
+      "selector": ".featured-game-card-title",
+      "count": 0,
+      "found": false
+    },
+    "game_points": {
+      "selector": ".featured-game-card-points",
+      "count": 0,
+      "found": false
+    },
+    "task_card": {
+      "selector": ".featured-task-card",
+      "count": 0,
+      "found": false
+    },
+    "task_title": {
+      "selector": ".featured-task-card-title",
+      "count": 0,
+      "found": false
+    },
+    "task_points": {
+      "selector": ".featured-task-card-points",
       "count": 0,
       "found": false
     }
   },
-  "button_count": 23
+  "button_count": 13
 }
