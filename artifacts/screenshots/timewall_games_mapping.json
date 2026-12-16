@@ -45,43 +45,43 @@
   "classFreq": [
     {
       "cls": "featured-game-card",
-      "count": 12
+      "count": 11
     },
     {
       "cls": "featured-game-card-image-wrapper",
-      "count": 12
+      "count": 11
     },
     {
       "cls": "featured-game-card-platform",
-      "count": 12
+      "count": 11
     },
     {
       "cls": "featured-game-card-overlay",
-      "count": 12
+      "count": 11
     },
     {
       "cls": "featured-game-card-overlay-icon",
-      "count": 12
+      "count": 11
     },
     {
       "cls": "featured-game-card-overlay-text",
-      "count": 12
+      "count": 11
     },
     {
       "cls": "featured-game-card-content",
-      "count": 12
+      "count": 11
     },
     {
       "cls": "featured-game-card-title",
-      "count": 12
+      "count": 11
     },
     {
       "cls": "featured-game-card-meta",
-      "count": 12
+      "count": 11
     },
     {
       "cls": "featured-game-card-points",
-      "count": 12
+      "count": 11
     },
     {
       "cls": "top-pick-card",
@@ -129,17 +129,9 @@
     }
   ],
   "cardClass": "featured-game-card",
-  "cardCount": 12,
+  "cardCount": 11,
   "singleCard": false,
   "samples": [
-    {
-      "lines": [
-        "Start Offer",
-        "Clumsy Arrow",
-        "28.32 RLT"
-      ],
-      "buttons": []
-    },
     {
       "lines": [
         "Start Offer",
@@ -169,6 +161,14 @@
         "Start Offer",
         "Free My Cat",
         "84 RLT"
+      ],
+      "buttons": []
+    },
+    {
+      "lines": [
+        "Start Offer",
+        "Frontline Platoon",
+        "12.32 RLT"
       ],
       "buttons": []
     }
@@ -967,17 +967,17 @@
     {
       "method": "POST",
       "status": 204,
-      "type": "ping",
-      "host": "usc1.gnet.prod.verisoul.ai",
-      "path": "/",
+      "type": "xhr",
+      "host": "timewall.io",
+      "path": "/cdn-cgi/rum",
       "query_params": []
     },
     {
       "method": "POST",
       "status": 204,
-      "type": "xhr",
-      "host": "timewall.io",
-      "path": "/cdn-cgi/rum",
+      "type": "ping",
+      "host": "usc1.gnet.prod.verisoul.ai",
+      "path": "/",
       "query_params": []
     },
     {
@@ -986,14 +986,6 @@
       "type": "fetch",
       "host": "ajax.timewall.io",
       "path": "/wallet",
-      "query_params": []
-    },
-    {
-      "method": "POST",
-      "status": 200,
-      "type": "xhr",
-      "host": "timewall.io",
-      "path": "/games/list",
       "query_params": []
     },
     {
@@ -1015,9 +1007,9 @@
     {
       "method": "POST",
       "status": 200,
-      "type": "fetch",
-      "host": "v2.timewall.io",
-      "path": "/refresh",
+      "type": "xhr",
+      "host": "timewall.io",
+      "path": "/games/list",
       "query_params": []
     }
   ],
@@ -1068,8 +1060,7 @@
     "POST ajax.timewall.io/wallet",
     "POST timewall.io/cdn-cgi/rum",
     "POST timewall.io/games/list",
-    "POST usc1.gnet.prod.verisoul.ai/",
-    "POST v2.timewall.io/refresh"
+    "POST usc1.gnet.prod.verisoul.ai/"
   ],
   "defenses": {
     "cloudflare_rum": {
@@ -1088,8 +1079,7 @@
       "descricao": "Coleta de comportamento/telemetria do v2.timewall.io",
       "requisicoes": [
         "GET v2.timewall.io/bhve.js",
-        "GET v2.timewall.io/prod/bundle.js",
-        "POST v2.timewall.io/refresh"
+        "GET v2.timewall.io/prod/bundle.js"
       ]
     },
     "captcha": {

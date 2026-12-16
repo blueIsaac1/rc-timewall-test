@@ -823,6 +823,24 @@
       "query_params": []
     },
     {
+      "method": "GET",
+      "status": 302,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+      "query_params": [
+        "ray"
+      ]
+    },
+    {
+      "method": "POST",
+      "status": 204,
+      "type": "ping",
+      "host": "usc1.gnet.prod.verisoul.ai",
+      "path": "/",
+      "query_params": []
+    },
+    {
       "method": "POST",
       "status": 204,
       "type": "xhr",
@@ -831,11 +849,21 @@
       "query_params": []
     },
     {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/cdn-cgi/challenge-platform/h/g/scripts/jsd/17ee31ac63b7/main.js",
+      "query_params": [
+        "ray"
+      ]
+    },
+    {
       "method": "POST",
-      "status": 204,
-      "type": "ping",
-      "host": "usc1.gnet.prod.verisoul.ai",
-      "path": "/",
+      "status": 200,
+      "type": "fetch",
+      "host": "ajax.timewall.io",
+      "path": "/wallet",
       "query_params": []
     },
     {
@@ -851,20 +879,22 @@
       "status": 200,
       "type": "fetch",
       "host": "ajax.timewall.io",
-      "path": "/wallet",
+      "path": "/gifts/has-gift",
       "query_params": []
     },
     {
       "method": "POST",
       "status": 200,
-      "type": "fetch",
-      "host": "ajax.timewall.io",
-      "path": "/gifts/has-gift",
+      "type": "xhr",
+      "host": "timewall.io",
+      "path": "/cdn-cgi/challenge-platform/h/g/jsd/oneshot/17ee31ac63b7/0.1265407776430464:1797455129:zlEANnUqRJIIVp5ZSqMPTcTrvpTg8u90fXFnamrT4Wo/a6b10577d856f181",
       "query_params": []
     }
   ],
   "network_summary": [
     "GET timewall.io/bonus-clicks",
+    "GET timewall.io/cdn-cgi/challenge-platform/h/g/scripts/jsd/17ee31ac63b7/main.js",
+    "GET timewall.io/cdn-cgi/challenge-platform/scripts/jsd/main.js",
     "GET timewall.io/css/bootstrap-multiselect.css",
     "GET timewall.io/css/datatables.min.css",
     "GET timewall.io/css/flags/flags.css",
@@ -908,10 +938,19 @@
     "POST ajax.timewall.io/mailbox/unread",
     "POST ajax.timewall.io/mailbox/unread-count",
     "POST ajax.timewall.io/wallet",
+    "POST timewall.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/17ee31ac63b7/0.1265407776430464:1797455129:zlEANnUqRJIIVp5ZSqMPTcTrvpTg8u90fXFnamrT4Wo/a6b10577d856f181",
     "POST timewall.io/cdn-cgi/rum",
     "POST usc1.gnet.prod.verisoul.ai/"
   ],
   "defenses": {
+    "borda_cloudflare": {
+      "descricao": "Desafio JS / bot management do Cloudflare",
+      "requisicoes": [
+        "GET timewall.io/cdn-cgi/challenge-platform/h/g/scripts/jsd/17ee31ac63b7/main.js",
+        "GET timewall.io/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+        "POST timewall.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/17ee31ac63b7/0.1265407776430464:1797455129:zlEANnUqRJIIVp5ZSqMPTcTrvpTg8u90fXFnamrT4Wo/a6b10577d856f181"
+      ]
+    },
     "cloudflare_rum": {
       "descricao": "Telemetria de navegação (RUM) do Cloudflare",
       "requisicoes": [

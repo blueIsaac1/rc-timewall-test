@@ -219,7 +219,7 @@
       "lines": [
         "BEST",
         "0.493 RLT",
-        "21 mins",
+        "20 mins",
         "Start Survey"
       ],
       "buttons": []
@@ -1063,16 +1063,6 @@
       "status": 200,
       "type": "script",
       "host": "timewall.io",
-      "path": "/js/lite-table.js",
-      "query_params": [
-        "v"
-      ]
-    },
-    {
-      "method": "GET",
-      "status": 200,
-      "type": "script",
-      "host": "timewall.io",
       "path": "/js/vendor/polyfills.min.js",
       "query_params": []
     },
@@ -1089,8 +1079,10 @@
       "status": 200,
       "type": "script",
       "host": "timewall.io",
-      "path": "/js/scutum_common.js",
-      "query_params": []
+      "path": "/js/lite-table.js",
+      "query_params": [
+        "v"
+      ]
     },
     {
       "method": "GET",
@@ -1098,14 +1090,6 @@
       "type": "script",
       "host": "timewall.io",
       "path": "/js/style_switcher.js",
-      "query_params": []
-    },
-    {
-      "method": "GET",
-      "status": 200,
-      "type": "script",
-      "host": "timewall.io",
-      "path": "/js/jquery-2.2.4.min.js",
       "query_params": []
     },
     {
@@ -1129,7 +1113,7 @@
       "status": 200,
       "type": "script",
       "host": "timewall.io",
-      "path": "/js/notify.js",
+      "path": "/js/scutum_common.js",
       "query_params": []
     },
     {
@@ -1145,7 +1129,7 @@
       "status": 200,
       "type": "script",
       "host": "timewall.io",
-      "path": "/js/uikit.js",
+      "path": "/js/node_modules/handlebars/dist/handlebars.min.js",
       "query_params": []
     },
     {
@@ -1153,23 +1137,7 @@
       "status": 200,
       "type": "script",
       "host": "timewall.io",
-      "path": "/js/bootstrap-multiselect.js",
-      "query_params": []
-    },
-    {
-      "method": "GET",
-      "status": 200,
-      "type": "script",
-      "host": "timewall.io",
-      "path": "/js/bootstrap.bundle-4.5.2.min.js",
-      "query_params": []
-    },
-    {
-      "method": "GET",
-      "status": 200,
-      "type": "script",
-      "host": "www.recaptcha.net",
-      "path": "/recaptcha/api.js",
+      "path": "/js/jquery-2.2.4.min.js",
       "query_params": []
     },
     {
@@ -1185,7 +1153,15 @@
       "status": 200,
       "type": "script",
       "host": "timewall.io",
-      "path": "/js/node_modules/handlebars/dist/handlebars.min.js",
+      "path": "/js/bootstrap-multiselect.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "www.recaptcha.net",
+      "path": "/recaptcha/api.js",
       "query_params": []
     },
     {
@@ -1193,7 +1169,15 @@
       "status": 200,
       "type": "script",
       "host": "timewall.io",
-      "path": "/js/init.js",
+      "path": "/js/bootstrap.bundle-4.5.2.min.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/notify.js",
       "query_params": []
     },
     {
@@ -1210,6 +1194,22 @@
       "type": "script",
       "host": "timewall.io",
       "path": "/js/jquery-ui.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/init.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/uikit.js",
       "query_params": []
     },
     {
@@ -1257,17 +1257,17 @@
     {
       "method": "POST",
       "status": 204,
-      "type": "xhr",
-      "host": "timewall.io",
-      "path": "/cdn-cgi/rum",
+      "type": "ping",
+      "host": "usc1.gnet.prod.verisoul.ai",
+      "path": "/",
       "query_params": []
     },
     {
       "method": "POST",
-      "status": 200,
-      "type": "fetch",
-      "host": "ajax.timewall.io",
-      "path": "/wallet",
+      "status": 204,
+      "type": "xhr",
+      "host": "timewall.io",
+      "path": "/cdn-cgi/rum",
       "query_params": []
     },
     {
@@ -1283,43 +1283,16 @@
       "status": 200,
       "type": "fetch",
       "host": "ajax.timewall.io",
-      "path": "/gifts/has-gift",
+      "path": "/wallet",
       "query_params": []
     },
     {
       "method": "POST",
-      "status": 204,
-      "type": "ping",
-      "host": "usc1.gnet.prod.verisoul.ai",
-      "path": "/",
+      "status": 200,
+      "type": "fetch",
+      "host": "ajax.timewall.io",
+      "path": "/gifts/has-gift",
       "query_params": []
-    },
-    {
-      "method": "GET",
-      "status": 204,
-      "type": "image",
-      "host": "www.googletagmanager.com",
-      "path": "/td",
-      "query_params": [
-        "bt",
-        "ct",
-        "dl",
-        "exp",
-        "frm",
-        "gtm",
-        "hlo",
-        "id",
-        "lst",
-        "pcid",
-        "pid",
-        "rtg",
-        "seq",
-        "slo",
-        "t",
-        "tdp",
-        "v",
-        "z"
-      ]
     },
     {
       "method": "POST",
@@ -1369,7 +1342,6 @@
     "GET timewall.io/surveys",
     "GET v2.timewall.io/bhve.js",
     "GET v2.timewall.io/prod/bundle.js",
-    "GET www.googletagmanager.com/td",
     "GET www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__pt_br.js",
     "GET www.recaptcha.net/recaptcha/api.js",
     "POST ajax.timewall.io/gifts/has-gift",
