@@ -15,3 +15,5 @@ test-results/
 storage_state.json
 videos/
 traces/
+# Sessao de login do Playwright (cookies reais) - nunca commitar
+storage_state*

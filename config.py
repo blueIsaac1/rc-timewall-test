@@ -1,19 +1,30 @@
-# Configurações do projeto rollercoin-timewall-eval
+# Configurações do projeto rc-timewall-test
+from pathlib import Path
+
+# Raiz do projeto: todos os caminhos derivam daqui, os scripts rodam de qualquer pasta
+BASE_DIR = Path(__file__).resolve().parent
 
 # Navegador
 HEADLESS = False           # False = navegador visível para login manual
 SLOW_MO = 500              # Atraso entre ações (ms)
 TIMEOUT = 30000            # Timeout padrão (ms)
 
-# URL alvo
+# URLs
 TIMEWALL_URL = "https://rollercoin.com/pt/iframe?code=timewall&content_type=offers"
 LOGIN_URL = "https://rollercoin.com/pt/sign-in"
+GAME_URL = "https://rollercoin.com/pt/game"
+TASKWALL_URL = "https://rollercoin.com/pt/taskwall"
+TASKWALL_LIST_URL = TASKWALL_URL + "/task-list"
+TIMEWALL_DOMAIN = "timewall.io"   # domínio do conteúdo do iframe
 
-# Diretórios de artefatos
-ARTIFACTS_DIR = "artifacts"
-SCREENSHOTS_DIR = "artifacts/screenshots"
-VIDEOS_DIR = "artifacts/videos"
-TRACES_DIR = "artifacts/traces"
+# Diretórios de artefatos (absolutos)
+ARTIFACTS_DIR = str(BASE_DIR / "artifacts")
+SCREENSHOTS_DIR = str(BASE_DIR / "artifacts" / "screenshots")
+VIDEOS_DIR = str(BASE_DIR / "artifacts" / "videos")
+TRACES_DIR = str(BASE_DIR / "artifacts" / "traces")
+
+# Sessão de login salva (cookies reais): ignorada pelo git, nunca commitar
+STORAGE_STATE_PATH = str(BASE_DIR / "artifacts" / "storage_state.json")
 
 # Seletores do timewall (serão ajustados após inspeção real)
 SELECTORS = {

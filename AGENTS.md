@@ -1,18 +1,31 @@
-# Cline chat workspace
+# Instruções para agentes — rc-timewall-test
 
-This directory is Cline's shared workspace for chat sessions that were
-started without a project. It is not a project of its own, and other chat
-sessions use it too. Treat the conversation as a chat first: do not create
-or edit files here unless the user asks for something that requires them.
+Exploração com Playwright do timewall do RollerCoin, só com conta de teste e para estudo. Leia o `README.md` e o `context.md` antes de começar.
 
-If the user asks you to build something or write code:
+## Escopo (obrigatório)
+- Só leitura: mapear frames, abas, ofertas, botões, seletores e rede.
+- **Não** gerar `click()`, `fill()` ou `press()` em ofertas do iframe (VIEW/COMEÇAR/CLAIM), nem automatizar provedores externos (CPX Research etc.).
+- **Não** evoluir o `tests/test_pof_click_offer.py`, que é legado.
+- Rede: registrar método, host, caminho, nomes dos parâmetros, status e tipo, sem corpo, sem headers e sem valores de query string.
 
-1. Ask where they would like the project to live.
-2. If they have no preference, create a new folder with a short, descriptive
-   name inside this directory and do all work inside that folder. Tell the
-   user where it is so they can open it as a workspace later.
+## Código
+- Caminhos e URLs vêm só do `config.py` (`BASE_DIR`, `SCREENSHOTS_DIR`, `STORAGE_STATE_PATH`, `TIMEWALL_URL` etc.). Não usar caminho relativo nem caminho de máquina.
+- Abrir o navegador com `tests/helpers/session.py` (`open_context`/`close_context`) e checar `session_expired(page)` depois do `goto`.
+- Os scripts em `tests/` são de exploração, rodados com `python tests/<script>.py`, não pelo pytest.
+- Seletor só entra em `config.SELECTORS`/`tests/helpers/selectors.py` depois de confirmado num `*_mapping.json`.
 
-Projects from earlier chat sessions may already exist as folders here; the
-user may refer back to them. Never assume loose files in this directory
-belong to the current conversation, and keep new work inside a named folder
-rather than at the top level.
+## Segurança
+- `artifacts/storage_state.json` (e qualquer `storage_state*`) **nunca** vai para o git. Tem cookies e token reais.
+- Não copiar token, cookie nem e-mail da conta para documentação.
+- Vídeos e traces ficam fora do git.
+
+## Ambiente
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m playwright install chromium
+```
+
+## Commits
+Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`). Push só quando o dono pedir.

@@ -10,12 +10,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from playwright.sync_api import sync_playwright
 from config import (
+    STORAGE_STATE_PATH, TASKWALL_URL,
     HEADLESS, SLOW_MO, TIMEOUT,
     SCREENSHOTS_DIR, VIDEOS_DIR, TRACES_DIR,
 )
 
-STORAGE_STATE_PATH = "artifacts/storage_state.json"
-TASKWALL_BASE = "https://rollercoin.com/pt/taskwall"
+TASKWALL_BASE = TASKWALL_URL
 
 ROUTES = [
     ("task-list", f"{TASKWALL_BASE}/task-list"),

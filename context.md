@@ -1,16 +1,22 @@
+# rc-timewall-test — Contexto para continuação
 
-## 🧪 Scripts Existente e Status
+Exploração com Playwright do taskwall/timewall do RollerCoin, só com conta de teste e para estudo.
+Escopo atual: **mapear o iframe do timewall.io, só lendo** (sem clicar em ofertas e sem automatizar provedores externos como o CPX).
 
-| Script | Status | O que faz |
-|--------|--------|-----------|
-| `test_timewall_with_session.py` | ✅ **Funcionando** | Login, salva `storage_state.json`, navega para `/pt/game` |
-| `test_timewall_taskwall.py` | ✅ **Funcionando** | Acessa `/pt/taskwall` com sessão salva, mapeia botões |
-| `test_pof_click_offer.py` | ✅ **Funcionando** | Clica em oferta → abre site externo (CPX Research) rastreia rede |
-| `test_iframe_exploration.py` | ❌ **Corrompido** | Precisa ser reescrito do zero (problema de `try/except` mal formado) |
-| `test_timewall_map.py` | ✅ **Funcionando** | Mapeia DOM da página principal do jogo |
-| `test_taskwall_routes.py` | ✅ **Funcionando** | Analisa requisições de rede no taskwall |
-| `analyze_taskwall.py` | ✅ **Funcionando** | Analisa HTML do taskwall em busca de padrões |
+## 🧪 Scripts e status
 
+| Script | Fase | Status | O que faz |
+|--------|------|--------|-----------|
+| `tests/test_timewall_phase2.py` | 2 | ✅ | Login manual e mapeamento inicial |
+| `tests/test_timewall_with_session.py` | 2c | ✅ | Login manual (código por e-mail) e grava `artifacts/storage_state.json` |
+| `tests/test_timewall_map.py` | 2b | ✅ | Mapeia o DOM da página do jogo |
+| `tests/test_timewall_taskwall.py` | 3 | ✅ | Abre `/pt/taskwall` com a sessão e mapeia os botões |
+| `tests/test_taskwall_routes.py` | 3b | ✅ | Percorre as rotas do taskwall e a rede |
+| `tests/test_pof_click_offer.py` | 4 | ✅ legado | Prova de conceito antiga: clica em COMEÇAR e registra a aba do CPX (fora do escopo atual, não evoluir) |
+| `tests/test_iframe_exploration.py` | 5 | 🆕 reescrito, aguarda a 1ª rodada com sessão válida | Mapeia o iframe do timewall.io só lendo e grava `artifacts/screenshots/iframe_mapping.json` |
+| `tests/analyze_taskwall.py` | — | ✅ | Analisa o HTML salvo do taskwall |
+
+Código comum: `config.py` (caminhos absolutos a partir da raiz, URLs, seletores) e `tests/helpers/session.py` (`open_context`, `close_context`, `ensure_dirs`, `session_expired`).
 
 ## 🔍 Descobertas Críticas (Máximo de Contexto)
 
@@ -77,151 +83,37 @@ selectors_iframe = {
     "disclaimer": ".disclaimer, .disclaimer-text",
     "payout_button": "button, [role='button'], .payout-button",
 }
-```
-# Rollercoin Timewall Automation Project — Contexto Enriquecido
 
-## 📁 Local Availability Note (IMPORTANTE)
-As pastas **videos**, **traces** e o arquivo **storage_state.json** estarão disponíveis localmente em:
-- C:\Users\Isaac\Desktop\cline\rollercoin-timewall-eval\artifacts\videos\
-- C:\Users\Isaac\Desktop\cline\rollercoin-timewall-eval\artifacts\traces\
-- C:\Users\Isaac\Desktop\cline\rollercoin-timewall-eval\artifacts\storage_state.json
+## 🔐 Sessão
+- Fica em `artifacts/storage_state.json`, ignorada pelo git (`storage_state*`). **Nunca commitar.** Tem cookies e token reais.
+- O token de acesso fica no localStorage (`token`/`refreshToken`) e expira. Em 2026-12-16 a sessão trazida da outra máquina já estava expirada: a Fase 5 parou no redirect para `/sign-in`.
+- Renovar: `python tests/test_timewall_with_session.py`. O login é manual, com o código por e-mail, e depois é preciso apertar ENTER no terminal.
 
-Esses arquivos **precisam ser subidos manualmente para o Drive** ou outro armazenamento, pois não foram incluídos no commit do Git (estão no .gitignore). Após fazer o upload no Drive, informe o novo local para que outra IA possa acessar os traces e vídeos de execução.
+## 🚧 Limites do projeto
+- Sem clique em VIEW/COMEÇAR/CLAIM no iframe. As ofertas do timewall são visualizações pagas por anunciantes, e clique automatizado seria tráfego falso.
+- Sem automação de provedores externos (CPX Research etc.).
+- A rede é registrada sem corpo, sem headers e sem valores de query string.
 
----
+## 💡 Próximos passos
+1. Renovar a sessão (`test_timewall_with_session.py`).
+2. Rodar `python tests/test_iframe_exploration.py` e revisar `iframe_mapping.json` (ofertas, abas, botões, seletores, rede).
+3. Atualizar `config.SELECTORS` e `tests/helpers/selectors.py` só com os seletores confirmados (`found: true`).
+4. Documentar no `relatorio_viabilidade.md` a estrutura do iframe: tipos de oferta, campos e endpoints de leitura.
 
+## 📜 Histórico
+1. **Fase 1:** setup do Playwright. O iframe redireciona para o login.
+2. **Fase 2:** login manual com a conta de teste e sessão salva.
+3. **Fase 3:** `/pt/taskwall`, com a estrutura das ofertas e das rotas.
+4. **Fase 4:** clique em COMEÇAR abre o CPX Research numa nova aba (prova de conceito antiga).
+5. **Fase 5:** o script original estava corrompido. Foi reescrito em 2026-12-16 como mapeador só de leitura e aguarda sessão válida.
 
-## 🎯 Objetivo do Projeto
-Avaliar a viabilidade de automatizar o timewall do Rollercoin (\https://rollercoin.com/pt/iframe?code=timewall&content_type=offers\) usando Playwright/Selenium, estritamente para fins educacionais e locais.
-
-## 📂 Estrutura Completa do Projeto
-
-`
-rollercoin-timewall-eval/
-├── config.py                    # Configurações core (HEADLESS, URLs, timeouts, seletores)
-├── requirements.txt             # Dependências Python
-├── .gitignore                   # Arquivos ignorados pelo Git (videos, traces, storage_state.json, artifacts/)
-├── README.md                    # Visão geral rápida
-├── context.md                   # **Este arquivo** — contexto para continuação
-├── relatorio_viabilidade.md     # Relatório final de viabilidade (em português)
-├── package.json                 # Configuração Node (se alguém quiser reescrever em JS)
-├── artifacts/                   # 📸 Artefatos gerados (screenshots, videos, traces, HTMLs)
-    ├── screenshots/             # Capturas de tela em cada etapa
-    │   ├── 01_before_login.png
-    │   ├── 02_after_login.png
-    │   ├── 03_taskwall_loaded.png
-    │   ├── 10_all-surveys_loaded.png
-    │   ├── 11_pof_before_click.png
-    │   ├── 12_pof_before_click_btn.png
-    │   ├── 13_pof_after_click.png
-    │   ├── 14_iframe_main_page.png
-    │   ├── 15_iframe_content.png
-    │   └── taskwall_snapshot.png
-    ├── videos/                  # 📹 Vídeos de execução (Playwright record_video)
-    │   ├── page@68d26cced521936bbd7adb431c977d04.webm
-    │   ├── page@7ff67921a759f184385e4e85c68b19f5.webm
-    │   └── page@538c1bb7a9a9ecc08981817f766b2744.webm
-    ├── traces/                  # 🕸️ Traces completas do Playwright (para debug)
-    │   ├── trace_phase2.zip       # 261 KB - trace do login + navegação
-    │   ├── trace_pof.zip          # 11 MB - trace do clique em offer
-    │   └── trace_routes.zip       # 27 MB - trace de rotas de rede
-    └── html_snapshots/           # HTMLs capturados das páginas
-        ├── page_snapshot.html
-        ├── timewall_logged_snapshot.html
-        ├── taskwall_snapshot.html
-        ├── iframe_content.html
-        └── pof_final_snapshot.html
-
-
-## 🔐 Sessão e Login
-
-| Item | Detalhe |
-|------|---------|
-| **Email usado** | hayexpex@gmail.com |
-| **Método** | Login manual com código de verificação enviado por email |
-| **Sessão salva** | artifacts/storage_state.json — permite rodar testes sem login novamente |
-| **Como usar a sessão** | Os testes usam storage_state=STORAGE_STATE_PATH no context.new_context() |
-| **Validade** | A sessão persiste enquanto o arquivo existir e o RollerCoin não invalidá-la |
-
-**Para continuar:** Basta garantir que artifacts/storage_state.json está no lugar. Outra IA pode carregá-lo e pular o login completamente.
-
-## 🚨 Limitações e Avisos Importantes
-
-### ⚠️ Restrições Éticas e de ToS
-- Este projeto destina-se **apenas para fins educacionais e locais**
-- Nãose para fraudar recompensas ou violar Termos de Serviço do RollerCoin
-- O RollerCoin pode banir contas que detectarem padrões automáticos
-
-### ⚠️ Limitações Técnicas
-- **Oferecedores externos:** As recompensas são creditadas por provedores terceiros (CPX Research, etc.), não pelo RollerCoin diretamente
-- **Automação incompleta:** Clicar dentro do iframe do RollerCoin não garante recompensa — é necessário interagir no site externo
-- **Anti-bot:** Provedores de offerwall têm suas próprias proteções contra bots (CAPTCHA, fingerprinting, rate limiting)
-- **Iframes aninhados:** 3+ iframes dificultam o acesso direto ao conteúdo das ofertas
-- **Estrutura mudança:** O RollerCoin pode alterar o DOM a qualquer momento, quebrando seletores
-
-### ⚠️ O que Funciona vs O que Não Funciona
-| Tarefa | Resultado |
-|--------|-----------|
-| Acessar taskwall com sessão salva | ✅ Funciona |
-| Clicar em "COMEÇAR" em oferta | ✅ Abre nova aba/iframe externo |
-| Capturar HTML do taskwall | ✅ Funciona |
-| Rodar script puro dentro do iframe para completar oferta | ❌ **Não funciona** — depende de site externo |
-| Automação completa (clicar e ganhar RLT automaticamente) | ❌ **Impossível** sem interação externa |
-
-## 💡 Próximos Passos para Continuação (Outra IA)
-
-1. **Ler `context.md`** para ter o contexto completo
-2. **Reescrever `tests/test_iframe_exploration.py`** do zero em partes pequenas:
-   - Parte 1: Setup + navegação + login
-   - Parte 2: Detecção de iframes
-   - Parte 3: Captura de HTML de cada iframe
-   - Parte 4: Mapeamento de seletores dentro de cada iframe
-   - Parte 5: Tentativa de interação (click, fill, etc.)
-3. **Executar com `storage_state.json`** já presente para pular login
-4. **Capturar traces** (`artifacts/traces/`) para analisar requisitos de validação
-5. **Determinar viabilidade real**:
-   - Se apenas iframe automation é possível (provavelmente NÃO)
-   - Se é necessário integrar com APIs dos provedores externos
-   - Se o projeto serve apenas como "inspector" de ofertas
-
-### Para Subir no Drive
-Após terminar, subir estes itens manualmente:
-- `artifacts/videos/` — vídeos de execução (mostram o que aconteceu)
-- `artifacts/traces/` — traces ZIP (para debug de rede e timings)
-- `artifacts/storage_state.json` — sessão salva (pular login na próxima rodada)
-- `relatorio_viabilidade.md` — relatório final em português
-
-**Depois de subir no Drive, informe o novo local/paths para que outra IA saiba onde encontrar os artefatos.**
-
-## 📜 Histórico de Execuções (Resumo)
-
-1. **Fase 1:** Setup Playwright + navegação inicial → iframe redireciona para login
-2. **Fase 2:** Login manual com `hayexpex@gmail.com` → sessão salva em `storage_state.json`
-3. **Fase 3:** Navegação para `/pt/taskwall` → estrutura de ofertas identificada
-4. **Fase 4:** Clique em "COMEÇAR" → abre nova aba/iframe externo (CPX Research)
-5. **Fase 5:** Tentativa de iframe exploration → script corrompido, reescrita necessária
-6. **Fase 6:** Análise de rede → 473+ requests, tracking API identificado
-7. **Fase 7:** Relatório final → viabilidade baixa para automação completa, boa para inspeção
-
-## 🛠️ Comandos Úteis para Continuação
-
-```bash
-# Rodar com sessão salva (pula login)
-python tests/test_timewall_with_session.py
-
-# Rodar análise de ofertas (clica e abre external)
-python tests/test_pof_click_offer.py
-
-# Rodar mapa de DOM (se precisar refrescar seletores)
-python tests/test_timewall_map.py
-
-# Instalar/atualizar dependências
+## 🛠️ Comandos
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 python -m playwright install chromium
 
-# Verificar status dos artefatos
-ls -la artifacts/
-ls -la artifacts/screenshots/
-ls -la artifacts/videos/
-ls -la artifacts/traces/
+python tests/test_timewall_with_session.py   # renova o login
+python tests/test_iframe_exploration.py      # Fase 5 (só leitura)
 ```

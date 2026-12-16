@@ -2,7 +2,7 @@
 
 **Projeto:** `rollercoin-timewall-eval`
 **Ferramenta:** Playwright (Python v1.66.0)
-**Local:** `C:\Users\Isaac\Desktop\cline\rollercoin-timewall-eval`
+**Local:** `rc-timewall-test/` (raiz deste repo)
 **Objetivo:** Avaliar viabilidade de automatizar o timewall (offerwall) do RollerCoin para fins educacionais e locais
 
 ---

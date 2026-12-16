@@ -1,129 +1,226 @@
 """
-Fase 5 — Exploração do Iframe do Timewall
+Fase 5 — Mapeamento do iframe do Timewall (somente leitura)
+
+Abre o timewall com a sessão salva, localiza o frame do timewall.io e registra:
+- HTML e screenshot da página e do iframe;
+- inventário das ofertas (título, duração, recompensa, Campaign ID, classes do card);
+- inventário de botões e links (texto, classes, visível, habilitado);
+- quais seletores de config.SELECTORS batem;
+- requisições de rede do timewall.io (método, host, caminho, nomes dos parâmetros, status, tipo).
+
+Este script NÃO clica, NÃO preenche e NÃO inicia ofertas: as ofertas são
+visualizações pagas por anunciantes, e clique automatizado seria tráfego falso.
+A rede é registrada sem corpo, sem headers e sem valores de query string.
 """
+import json
 import os
 import sys
-import json
+import time
+from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from playwright.sync_api import sync_playwright
-from config import (
-    HEADLESS, SLOW_MO, TIMEOUT,
-    SCREENSHOTS_DIR, VIDEOS_DIR, TRACES_DIR,
-)
+from config import SCREENSHOTS_DIR, SELECTORS, TIMEWALL_DOMAIN, TIMEWALL_URL
+from tests.helpers.session import close_context, open_context, session_expired
 
-STORAGE_STATE_PATH = "artifacts/storage_state.json"
-IFRAME_URL = "https://rollercoin.com/pt/iframe?code=timewall&content_type=offers"
+FRAME_WAIT_SECONDS = 30
+SETTLE_MS = 5000
+MAX_BUTTONS = 60
+OUTPUT_JSON = os.path.join(SCREENSHOTS_DIR, "iframe_mapping.json")
+
+# Coleta no DOM do iframe, só leitura: acha o menor container de cada
+# "Campaign ID" (ou de classes de card) e extrai texto e atributos.
+OFFERS_JS = r"""
+() => {
+  const textOf = el => (el.innerText || "").trim();
+  const seen = new Set();
+  const cards = [];
+
+  const addCard = el => {
+    if (!el || seen.has(el)) return;
+    seen.add(el);
+    const text = textOf(el);
+    if (!text) return;
+    const lines = text.split("\n").map(s => s.trim()).filter(Boolean);
+    const pick = re => { const m = text.match(re); return m ? m[1].trim() : null; };
+    const buttons = [...el.querySelectorAll("button, a, [role='button']")]
+      .map(b => textOf(b)).filter(Boolean);
+    cards.push({
+      tag: el.tagName.toLowerCase(),
+      classes: el.className && el.className.baseVal === undefined ? el.className : "",
+      title: lines[0] || null,
+      duration: pick(/(\d+\s*(?:sec|seg|s|min)\b)/i),
+      reward: pick(/([\d.,]+\s*(?:RLT|RST|pts?|points?|coins?))/i),
+      campaign_id: pick(/Campaign ID:?\s*([\w-]+)/i),
+      buttons,
+      lines: lines.slice(0, 8),
+    });
+  };
+
+  // 1) Containers de "Campaign ID": sobe até o ancestral que tem botão/link
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    if (!/Campaign ID/i.test(walker.currentNode.nodeValue)) continue;
+    let el = walker.currentNode.parentElement;
+    while (el && el !== document.body && !el.querySelector("button, a, [role='button']")) {
+      el = el.parentElement;
+    }
+    addCard(el);
+  }
+
+  // 2) Fallback por classe, quando não há "Campaign ID" no texto
+  if (cards.length === 0) {
+    const candidates = [...document.querySelectorAll("[class]")].filter(el =>
+      /(campaign|offer|task|card)/i.test(String(el.className)));
+    // fica só com os menores (sem outro candidato dentro)
+    candidates
+      .filter(el => !candidates.some(o => o !== el && el.contains(o)))
+      .slice(0, 80)
+      .forEach(addCard);
+  }
+
+  const tabs = [...document.querySelectorAll("[role='tab'], nav a, nav button, [class*='tab']")]
+    .map(t => ({ text: textOf(t), classes: String(t.className || ""),
+                 selected: t.getAttribute("aria-selected") }))
+    .filter(t => t.text && t.text.length < 60);
+
+  return { title: document.title, url: location.href, cards, tabs };
+}
+"""
+
+
+def sanitize_url(url):
+    """Host + caminho + nomes dos parâmetros (sem valores: podem ter id de usuário/hash)."""
+    parts = urlsplit(url)
+    return {
+        "host": parts.netloc,
+        "path": parts.path,
+        "query_params": sorted(parse_qs(parts.query, keep_blank_values=True).keys()),
+    }
+
+
+def wait_timewall_frame(page):
+    deadline = time.time() + FRAME_WAIT_SECONDS
+    while time.time() < deadline:
+        for frame in page.frames:
+            if TIMEWALL_DOMAIN in (frame.url or ""):
+                return frame
+        page.wait_for_timeout(1000)
+    return None
+
+
+def check_selectors(frame):
+    results = {}
+    for name, selector in SELECTORS.items():
+        try:
+            count = frame.locator(selector).count()
+            results[name] = {"selector": selector, "count": count, "found": count > 0}
+        except Exception as e:  # seletor inválido para o Playwright
+            results[name] = {"selector": selector, "count": 0, "found": False, "error": str(e)[:200]}
+        mark = "✓" if results[name]["found"] else "✗"
+        print(f"  {mark} {name}: {results[name]['count']} | {selector}")
+    return results
+
+
+def list_buttons(frame):
+    items = []
+    locator = frame.locator("button, [role='button'], a")
+    total = locator.count()
+    for i in range(min(total, MAX_BUTTONS)):
+        el = locator.nth(i)
+        try:
+            info = el.evaluate(
+                "el => ({tag: el.tagName.toLowerCase(), text: (el.innerText || '').trim().slice(0, 60),"
+                " classes: String(el.className || '').slice(0, 120),"
+                " href: el.tagName === 'A' ? el.getAttribute('href') : null})"
+            )
+            info["visible"] = el.is_visible()
+            info["enabled"] = el.is_enabled()
+            if info.get("href"):
+                info["href"] = sanitize_url(info["href"])
+            items.append(info)
+        except Exception as e:
+            items.append({"index": i, "error": str(e)[:200]})
+    return {"total": total, "items": items}
+
 
 def run_iframe_exploration():
-    ensure_dirs()
+    network = []
+
+    def on_response(response):
+        if TIMEWALL_DOMAIN not in response.url:
+            return
+        req = response.request
+        entry = {"method": req.method, "status": response.status, "type": req.resource_type}
+        entry.update(sanitize_url(response.url))
+        network.append(entry)
+
     with sync_playwright() as p:
-        print("[INFO] Iniciando navegador Chromium (modo visível)...")
-        browser = p.chromium.launch(headless=HEADLESS, slow_mo=SLOW_MO)
+        browser, context, page = open_context(p)
+        page.on("response", on_response)
+        try:
+            print(f"[INFO] Abrindo: {TIMEWALL_URL}")
+            page.goto(TIMEWALL_URL, wait_until="domcontentloaded")
+            page.wait_for_timeout(SETTLE_MS)
 
-        context = browser.new_context(
-            storage_state=STORAGE_STATE_PATH,
-            record_video_dir=VIDEOS_DIR,
-            record_video_size={"width": 1280, "height": 720},
-        )
-        context.tracing.start(screenshots=True, snapshots=True, sources=True)
+            if session_expired(page):
+                print("[ERRO] Sessão expirada (redirecionou para /sign-in).")
+                print("       Rode tests/test_timewall_with_session.py para renovar o login.")
+                return
 
-        page = context.new_page()
-        page.set_default_timeout(TIMEOUT)
+            page.screenshot(path=os.path.join(SCREENSHOTS_DIR, "14_iframe_main_page.png"), full_page=True)
 
-        print(f"[INFO] Navegando para: {IFRAME_URL}")
-        page.goto(IFRAME_URL, wait_until="networkidle")
-        page.wait_for_timeout(5000)
+            frames = [{"name": f.name, **sanitize_url(f.url)} for f in page.frames if f.url]
+            print(f"[INFO] Frames na página: {len(frames)}")
 
-        title = page.title()
-        url = page.url
-        print(f"[INFO] Título da página principal: {title}")
-        print(f"[INFO] URL da página principal: {url}")
-
-
-        print("\n[INFO] Detectando iframes na página...")
-        frames = page.frames
-        print(f"  Total de frames: {len(frames)}")
-        for i, frame in enumerate(frames):
-            print(f"  Frame {i}: URL={frame.url[:150]}...")
-
-        iframe_elements = page.locator("iframe")
-        iframe_count = iframe_elements.count()
-        print(f"\n[INFO] Elementos <iframe> encontrados: {iframe_count}")
-        for i in range(iframe_count):
-            try:
-                iframe_el = iframe_elements.nth(i)
-                src = iframe_el.get_attribute("src") or "sem src"
-                name = iframe_el.get_attribute("name") or "sem nome"
-                print(f"  [iframe {i}] src={src[:150]} | name={name}")
-            except Exception as e:
-                print(f"  [iframe {i}] erro: {e}")
-        screenshot_main = os.path.join(SCREENSHOTS_DIR, "14_iframe_main_page.png")
-        page.screenshot(path=screenshot_main, full_page=True)
-        print(f"[INFO] Screenshot da página principal: {screenshot_main}")
-
-
-def ensure_dirs():
-
-        iframe_found = False
-        for i, frame in enumerate(frames):
-            if frame.url and "about:blank" not in frame.url and "rollercoin" in frame.url:
-                print(f"\n[INFO] Tentando acessar contexto do frame {i}: {frame.url[:100]}...")
+            frame = wait_timewall_frame(page)
+            if frame is None:
+                print(f"[ERRO] Nenhum frame de {TIMEWALL_DOMAIN} em {FRAME_WAIT_SECONDS}s.")
+                result = {"page_url": sanitize_url(page.url), "frames": frames, "timewall_frame": None}
+            else:
+                print(f"[INFO] Frame do timewall: {sanitize_url(frame.url)}")
                 try:
-                    iframe_el = iframe_elements.nth(i)
-                    frame.wait_for_load_state("networkidle", timeout=10000)
+                    frame.wait_for_load_state("networkidle", timeout=15000)
+                except Exception:
+                    print("[AVISO] networkidle não veio em 15s; seguindo com o que carregou.")
+                page.wait_for_timeout(2000)
 
-                    iframe_html = frame.content()
-                    print(f"[INFO] HTML do iframe capturado: {len(iframe_html)} caracteres")
+                with open(os.path.join(SCREENSHOTS_DIR, "iframe_content.html"), "w", encoding="utf-8") as f:
+                    f.write(frame.content())
+                frame.frame_element().screenshot(path=os.path.join(SCREENSHOTS_DIR, "15_iframe_content.png"))
 
-                    iframe_html_path = os.path.join(SCREENSHOTS_DIR, "iframe_content.html")
-                    with open(iframe_html_path, "w", encoding="utf-8") as f:
-                        f.write(iframe_html)
-                    print(f"[INFO] HTML do iframe salvo em: {iframe_html_path}")
+                dom = frame.evaluate(OFFERS_JS)
+                print(f"[INFO] Ofertas encontradas: {len(dom['cards'])} | abas: {len(dom['tabs'])}")
+                for c in dom["cards"][:15]:
+                    print(f"  - {c['title']!r} | duração={c['duration']} | recompensa={c['reward']} "
+                          f"| campaign_id={c['campaign_id']} | botões={c['buttons']}")
 
-                    iframe_screenshot = os.path.join(SCREENSHOTS_DIR, "15_iframe_content.png")
-                    frame.screenshot(path=iframe_screenshot, full_page=True)
+                print("[INFO] Seletores do config.SELECTORS no iframe:")
+                selectors = check_selectors(frame)
+                buttons = list_buttons(frame)
+                print(f"[INFO] Botões/links no iframe: {buttons['total']}")
 
-                    print("\n[INFO] Mapeando seletores dentro do iframe...")
-                    selectors_iframe = {
-                        "campaign_card": ".campaign-card, .offer-card, [data-testid='campaign-card']",
-                        "view_button": "button:has-text('VIEW'), button:has-text('Ver'), [data-testid='view-button']",
-                        "duration_text": "text=5 sec, text=seg, .duration, [data-testid='duration']",
-                        "reward_text": "text=RLT, .reward, [data-testid='reward']",
-                        "campaign_id": "text=Campaign ID:, [data-testid='campaign-id']",
-                        "timewall_logo": "img[alt*='timewall'], img[alt*='Timewall'], .timewall-logo",
-                        "disclaimer": ".disclaimer, .disclaimer-text",
-                        "payout_button": "button, [role='button'], .payout-button",
-                    }
+                result = {
+                    "page_url": sanitize_url(page.url),
+                    "frames": frames,
+                    "timewall_frame": sanitize_url(frame.url),
+                    "frame_title": dom["title"],
+                    "tabs": dom["tabs"],
+                    "offers": dom["cards"],
+                    "selectors": selectors,
+                    "buttons": buttons,
+                }
 
-                    iframe_results = {}
-                    for name, selector in selectors_iframe.items():
-                        try:
-                            locator = frame.locator(selector)
-                            count = locator.count()
-                            iframe_results[name] = {"selector": selector, "count": count, "found": count > 0}
-                            status = "✓" if count > 0 else "✗"
-                            print(f"  {status} {name}: {count} elemento(s) | {selector}")
-                        except Exception as e:
-                            iframe_results[name] = {"selector": selector, "count": 0, "found": False, "error": str(e)}
-                            print(f"  ✗ {name}: erro ({e})")
+            result["network"] = network
+            result["network_summary"] = sorted({f"{n['method']} {n['host']}{n['path']}" for n in network})
+            with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
+                json.dump(result, f, ensure_ascii=False, indent=2)
+            print(f"[INFO] Requisições do {TIMEWALL_DOMAIN}: {len(network)}")
+            print(f"[INFO] Mapeamento salvo em: {OUTPUT_JSON}")
+        finally:
+            close_context(browser, context, trace_name="trace_iframe")
 
-                    print("\n[INFO] Botões dentro do iframe:")
-                    iframe_buttons = frame.locator("button, [role='button'], a.btn, .btn, input[type='button'], input[type='submit']")
-                    iframe_button_count = iframe_buttons.count()
-                    print(f"  Total: {iframe_button_count}")
-                    for j in range(min(iframe_button_count, 30)):
-                        try:
-                            btn = iframe_buttons.nth(j)
-                            text = btn.inner_text(timeout=2000).strip()[:50] if btn.count() > 0 else ""
-                            tag = btn.evaluate("(el) => el.tagName")
-                            classes = btn.evaluate("(el) => el.className || ''")
-                            visible = btn.is_visible(timeout=2000)
-                            enabled = btn.is_enabled(timeout=2000)
-                            print(f"  [{j}] {tag} | texto='{text}' | classes='{classes[:60]}' | visível={visible} | habilitado={enabled}")
-                        except Exception as e:
-                            print(f"  [{j}] erro: {e}")
-                    print(f"[INFO] Screenshot do iframe: {iframe_screenshot}")
-    for d in [SCREENSHOTS_DIR, VIDEOS_DIR, TRACES_DIR]:
-        os.makedirs(d, exist_ok=True)
+
+if __name__ == "__main__":
+    run_iframe_exploration()

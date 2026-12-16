@@ -12,13 +12,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from playwright.sync_api import sync_playwright
 from config import (
+    STORAGE_STATE_PATH, TASKWALL_URL,
     HEADLESS, SLOW_MO, TIMEOUT,
     SCREENSHOTS_DIR, VIDEOS_DIR, TRACES_DIR,
     SELECTORS,
 )
 
-TASKWALL_URL = "https://rollercoin.com/pt/taskwall"
-STORAGE_STATE_PATH = "artifacts/storage_state.json"
 
 
 def ensure_dirs():

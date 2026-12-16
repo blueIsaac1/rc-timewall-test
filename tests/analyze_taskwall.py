@@ -1,6 +1,11 @@
+import os
 import re
+import sys
 
-with open('artifacts/screenshots/taskwall_snapshot.html', 'r', encoding='utf-8') as f:
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from config import SCREENSHOTS_DIR
+
+with open(os.path.join(SCREENSHOTS_DIR, 'taskwall_snapshot.html'), 'r', encoding='utf-8') as f:
     html = f.read()
 
 # Procurar por iframes
