@@ -22,7 +22,8 @@ from playwright.sync_api import sync_playwright
 from config import SCREENSHOTS_DIR, SELECTORS, TIMEWALL_DOMAIN, TIMEWALL_URL
 from tests.helpers.session import close_context, open_context, session_expired
 from tests.helpers.timewall import (
-    FRAME_WAIT_SECONDS, list_buttons, network_collector, sanitize_url, wait_timewall_frame,
+    FRAME_WAIT_SECONDS, classify_defenses, list_buttons, network_collector, sanitize_url,
+    wait_timewall_frame,
 )
 
 SETTLE_MS = 5000
@@ -178,6 +179,8 @@ def run_iframe_exploration():
 
             result["network"] = network
             result["network_summary"] = sorted({f"{n['method']} {n['host']}{n['path']}" for n in network})
+            result["defenses"] = classify_defenses(network)
+            print(f"[INFO] Camadas de defesa vistas: {sorted(result['defenses'])}")
             with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
                 json.dump(result, f, ensure_ascii=False, indent=2)
             print(f"[INFO] Requisições do {TIMEWALL_DOMAIN}: {len(network)}")

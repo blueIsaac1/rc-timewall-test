@@ -16,7 +16,8 @@ Escopo atual: **mapear o iframe do timewall.io, só lendo** (sem clicar em ofert
 | `tests/test_iframe_exploration.py` | 5 | ✅ validado ao vivo em 2026-12-16 | Mapeia o iframe do timewall.io só lendo e grava `artifacts/screenshots/iframe_mapping.json` |
 | `tests/test_timewall_sections.py` | 6 | 🆕 validado offline; aguarda rodada ao vivo com sessão válida | Mapeia /surveys, /tasks, /games, /clicks e /bonus-clicks só lendo e grava `timewall_<secao>_mapping.json`; nas abas de click, só a listagem (sem clique e sem analisar o fluxo de validação) |
 
-| `tests/analyze_taskwall.py` | — | ✅ | Analisa o HTML salvo do taskwall |
+| `tests/analyze_taskwall.py` | — | ✅ | Analisa o HTML salvo do taskwall |
+| `tests/analyze_defenses.py` | — | ✅ | Consolida as camadas de defesa (chave `defenses` dos `*_mapping.json`) em `defenses_summary.json` |
 
 Código comum: `config.py` (caminhos absolutos a partir da raiz, URLs, seletores) e `tests/helpers/session.py` (`open_context`, `close_context`, `ensure_dirs`, `session_expired`) e `tests/helpers/timewall.py` (`sanitize_url`, `wait_timewall_frame`, `list_buttons`, `network_collector`).
 
@@ -101,7 +102,8 @@ selectors_iframe = {
 ## 🔐 Sessão
 - Fica em `artifacts/storage_state.json`, ignorada pelo git (`storage_state*`). **Nunca commitar.** Tem cookies e token reais.
 - O token de acesso fica no localStorage (`token`/`refreshToken`) e expira. Em 2026-12-16 a sessão trazida da outra máquina estava expirada e foi renovada no mesmo dia.
-- O token dura cerca de 1 h. As Fases 5 e 6 regravam a sessão no fim de cada rodada válida (`close_context(..., save_state=True)`), para guardar o token renovado.
+- O token dura cerca de 1 h. As Fases 5 e 6 regravam a sessão no fim de cada rodada válida (`close_context(..., save_state=True)`), para guardar o token renovado.
+
 - Renovar: `python tests/test_timewall_with_session.py`. O login é manual, com o código por e-mail, e depois é preciso apertar ENTER no terminal.
 
 ## 🚧 Limites do projeto

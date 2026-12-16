@@ -40,6 +40,7 @@ python -m playwright install chromium
 | `tests/test_iframe_exploration.py` | 5 | Mapeia a página featured do iframe do timewall.io, só lendo |
 | `tests/test_timewall_sections.py` | 6 | **Atual:** mapeia /surveys, /tasks, /games, /clicks e /bonus-clicks, só lendo (nunca clica) |
 | `tests/analyze_taskwall.py` | — | Análise offline do HTML salvo |
+| `tests/analyze_defenses.py` | — | Resumo offline das camadas de defesa vistas nos `*_mapping.json` |
 
 Os arquivos `tests/*.py` são scripts de exploração, não testes do pytest. Rode cada um com `python tests/<script>.py`, de qualquer pasta, porque os caminhos vêm do `config.py`.
 

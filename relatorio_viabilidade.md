@@ -132,6 +132,41 @@ with sync_playwright() as p:
 
 ---
 
+## 🛡️ Como a Proteção Funciona
+
+Esta seção descreve, no nível conceitual, como sites de clique pago e offerwalls costumam separar uma pessoa de um robô. Ela liga cada camada ao que o mapeamento só de leitura observou na rede do timewall (Fase 5, 2026-12-16). O fluxo específico de clique e validação do timewall **não** foi analisado, porque está fora do escopo do estudo.
+
+### 1. Fluxo típico de clique pago
+- **Emissão:** o clique gera no servidor um registro ou token de uso único, ligado ao usuário, à campanha, ao IP e ao horário.
+- **Temporizador:** a contagem regressiva na tela é só visual. A conferência real é no servidor: o tempo entre a emissão e o resgate precisa ser maior ou igual à duração. Costuma haver também checagens de carregamento da aba do anúncio, de foco da aba (Page Visibility API) e, às vezes, um captcha.
+- **Resgate:** o token só vale uma vez, há limites por usuário, IP e campanha, teto diário e remoção de duplicidade.
+- **Princípio:** o navegador é considerado não confiável; quem decide é o servidor.
+
+### 2. Camadas de detecção x o que foi observado
+
+| Camada | O que observa | Observado no timewall |
+|--------|---------------|-----------------------|
+| Borda (Cloudflare Bot Management) | Impressão digital TLS e HTTP/2, desafio em JS, reputação do IP, nota de bot | ✅ `/cdn-cgi/challenge-platform` (jsd) e `/cdn-cgi/rum` |
+| Dispositivo e conta (Verisoul) | Impressão digital do aparelho, multi-conta, VPN/proxy/emulador, contas ligadas | ✅ `POST timewall.io/users/verisoul-auth` |
+| Comportamento | Trajetória do mouse, distribuição de tempos, rolagem, foco e troca de aba | ✅ `v2.timewall.io` (`bhve.js`, `/collect`, `/s/c`) |
+| Sessão no servidor | Validade da sessão a cada página | ✅ `timewall.io/users/session-check` |
+| Captcha | Desafio explícito ao usuário | ➖ não apareceu no carregamento |
+| Depois do fato | Qualidade das conversões, estornos, banimento em lote | ➖ não aparece na rede (é processado depois) |
+
+A classificação sai automaticamente nas rodadas: cada `*_mapping.json` traz a chave `defenses`, e `python tests/analyze_defenses.py` consolida tudo em `artifacts/screenshots/defenses_summary.json`.
+
+### 3. Por que isso inviabiliza a automação
+- A decisão é **estatística e atrasada**: "funcionou hoje" não quer dizer que não foi marcado. Estorno de recompensa e banimento costumam vir em lote, dias depois.
+- As camadas se somam: passar pela borda não adianta se o aparelho, a conta ou o comportamento destoam.
+- Para o anunciante, clique automatizado é visualização paga sem ninguém ver, ou seja, fraude de clique. Por isso a automação das abas Clicks está fora do escopo deste projeto.
+
+### 4. Aplicação em Observabilidade/SRE
+- **Métricas:** taxa de desafios resolvidos, distribuição da nota de bot, diversidade de impressões digitais TLS por IP e intervalos entre requisições regulares demais (desvio-padrão perto de zero).
+- **Alertas:** pico de requisições de um mesmo ASN ou de data center, várias contas no mesmo aparelho ou IP, sessão sem eventos de interação e endpoint de resgate chamado sem a etapa anterior.
+- **Arquitetura:** limite de requisições e checagens no servidor (cliente nunca confiável), token de uso único com prazo curto e WAF na borda com a nota de bot exposta nos logs.
+
+---
+
 ## ⚖️ Aviso Legal
 
 Este projeto foi desenvolvido **estritamente para fins educacionais e locais**. O usuário é responsável por:

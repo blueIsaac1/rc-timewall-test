@@ -50,12 +50,43 @@ def list_buttons(frame, max_items=MAX_BUTTONS):
     return result
 
 
+# Hosts de defesa de terceiros que também entram na coleta (além do timewall.io)
+DEFENSE_HOSTS = ("verisoul", "challenges.cloudflare.com", "recaptcha", "hcaptcha")
+
+# Camadas de defesa reconhecidas na rede: (camada, descrição, padrões em host+caminho).
+# Classificação descritiva para o relatório; não é usada para contornar nada.
+DEFENSE_LAYERS = [
+    ("borda_cloudflare", "Desafio JS / bot management do Cloudflare",
+     ("/cdn-cgi/challenge-platform", "challenges.cloudflare.com")),
+    ("cloudflare_rum", "Telemetria de navegação (RUM) do Cloudflare", ("/cdn-cgi/rum",)),
+    ("dispositivo_conta", "Verisoul: impressão digital do aparelho, multi-conta, VPN/proxy",
+     ("verisoul",)),
+    ("comportamento", "Coleta de comportamento/telemetria do v2.timewall.io",
+     ("v2.timewall.io",)),
+    ("captcha", "Captcha (reCAPTCHA / hCaptcha / Turnstile)",
+     ("recaptcha", "hcaptcha", "turnstile")),
+    ("sessao", "Checagem de sessão no servidor", ("/users/session-check",)),
+]
+
+
+def classify_defenses(network):
+    """Agrupa as requisições registradas por camada de defesa: {camada: {descricao, requisicoes}}."""
+    layers = {}
+    for name, desc, patterns in DEFENSE_LAYERS:
+        hits = sorted({f"{n['method']} {n['host']}{n['path']}" for n in network
+                       if any(pat in f"{n['host']}{n['path']}" for pat in patterns)})
+        if hits:
+            layers[name] = {"descricao": desc, "requisicoes": hits}
+    return layers
+
+
 def network_collector():
     """Lista + handler de response: registra só método, status, tipo, host, caminho e nomes dos parâmetros."""
     network = []
 
     def on_response(response):
-        if TIMEWALL_DOMAIN not in response.url:
+        url = response.url
+        if TIMEWALL_DOMAIN not in url and not any(h in url for h in DEFENSE_HOSTS):
             return
         req = response.request
         entry = {"method": req.method, "status": response.status, "type": req.resource_type}

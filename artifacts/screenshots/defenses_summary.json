@@ -1,0 +1,43 @@
+{
+  "iframe": {
+    "borda_cloudflare": {
+      "descricao": "Desafio JS / bot management do Cloudflare",
+      "requisicoes": [
+        "GET timewall.io/cdn-cgi/challenge-platform/h/g/scripts/jsd/17ee31ac63b7/main.js",
+        "GET timewall.io/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+        "POST timewall.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/17ee31ac63b7/0.5940453028236111:1797447940:TcfA7sj3uaZoeNyZ01y88csVCikCrEiGmbtWmklaa6I/a6b054f4bab3240e"
+      ]
+    },
+    "cloudflare_rum": {
+      "descricao": "Telemetria de navegação (RUM) do Cloudflare",
+      "requisicoes": [
+        "POST timewall.io/cdn-cgi/rum"
+      ]
+    },
+    "dispositivo_conta": {
+      "descricao": "Verisoul: impressão digital do aparelho, multi-conta, VPN/proxy",
+      "requisicoes": [
+        "POST timewall.io/users/verisoul-auth"
+      ]
+    },
+    "comportamento": {
+      "descricao": "Coleta de comportamento/telemetria do v2.timewall.io",
+      "requisicoes": [
+        "GET https://v2.timewall.io/b1757e43-a49b-4da9-bb77-43ac14d873d1",
+        "GET v2.timewall.io/bhve.js",
+        "GET v2.timewall.io/prod/bundle.js",
+        "GET v2.timewall.io/s/b/270a9d954e03a1994ea62bf3ae6e2e82.647c4875ff26731f2ff5f599b4f38e3b42a5cacfaf50e2db5ed4213ea4137d4d.js",
+        "GET v2.timewall.io/s/f",
+        "POST v2.timewall.io/collect",
+        "POST v2.timewall.io/refresh",
+        "POST v2.timewall.io/s/c"
+      ]
+    },
+    "sessao": {
+      "descricao": "Checagem de sessão no servidor",
+      "requisicoes": [
+        "GET timewall.io/users/session-check"
+      ]
+    }
+  }
+}

@@ -22,7 +22,8 @@ from playwright.sync_api import sync_playwright
 from config import SCREENSHOTS_DIR, TIMEWALL_DOMAIN, TIMEWALL_URL
 from tests.helpers.session import close_context, open_context, session_expired
 from tests.helpers.timewall import (
-    FRAME_WAIT_SECONDS, list_buttons, network_collector, sanitize_url, wait_timewall_frame,
+    FRAME_WAIT_SECONDS, classify_defenses, list_buttons, network_collector, sanitize_url,
+    wait_timewall_frame,
 )
 
 SECTIONS = ["/surveys", "/tasks", "/games", "/clicks", "/bonus-clicks"]
@@ -128,6 +129,7 @@ def map_section(page, frame, path, network):
         "buttons": buttons,
         "network": requests,
         "network_summary": sorted({f"{n['method']} {n['host']}{n['path']}" for n in requests}),
+        "defenses": classify_defenses(requests),
     }
     out = os.path.join(SCREENSHOTS_DIR, f"timewall_{name}_mapping.json")
     with open(out, "w", encoding="utf-8") as f:
@@ -137,6 +139,7 @@ def map_section(page, frame, path, network):
     print(f"  abas/filtros: {dom['tabs'][:10]}")
     print(f"  card: {dom['cardClass']} x{dom['cardCount']} | tabelas: {len(dom['tables'])} "
           f"| campos: {len(dom['fields'])} | botões: {buttons['total']} | requisições: {len(requests)}")
+    print(f"  defesas: {sorted(result['defenses'])}")
     print(f"  salvo em: {out}")
 
 
