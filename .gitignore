@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.venv
+env/
+venv/
+.idea/
+.vscode/
+*.log
+node_modules/
+playwright-report/
+test-results/
+storage_state.json
+videos/
+traces/

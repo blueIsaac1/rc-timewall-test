@@ -1,0 +1,351 @@
+{
+  "task-list": {
+    "url": "https://rollercoin.com/pt/taskwall/task-list",
+    "title": "Your Offerwall | RollerCoin.com",
+    "button_count": 16,
+    "buttons": [
+      {
+        "index": 0,
+        "tag": "BUTTON",
+        "text": "GET",
+        "classes": "roller-header-button default cyan quest-btn ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 1,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "roller-header-button small default wallet-button ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 2,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "roller-header-button default default user-icon-header-button  ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 3,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "roller-header-button small default wallet-button ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 4,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 5,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 6,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 8,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 9,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 10,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "offers-list-header-button disabled",
+        "visible": true,
+        "enabled": false
+      },
+      {
+        "index": 11,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "offers-list-header-button ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 12,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "offers-list-header-button disabled",
+        "visible": true,
+        "enabled": false
+      },
+      {
+        "index": 13,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "offers-list-header-button ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 14,
+        "tag": "BUTTON",
+        "text": "VAMOS LÁ!",
+        "classes": "roller-button default default how-to-action-btn ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 15,
+        "tag": "BUTTON",
+        "text": "Classificação de serviço\n4.6/5EXCELENTE",
+        "classes": "rectangle-badge rectangle-badge--small rectangle-badge-interactive",
+        "visible": true,
+        "enabled": true
+      }
+    ]
+  },
+  "all-tasks": {
+    "url": "https://rollercoin.com/pt/taskwall/all-tasks",
+    "title": "Your Offerwall | RollerCoin.com",
+    "button_count": 8,
+    "buttons": [
+      {
+        "index": 0,
+        "tag": "BUTTON",
+        "text": "GET",
+        "classes": "roller-header-button default cyan quest-btn ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 1,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "roller-header-button small default wallet-button ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 2,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "roller-header-button default default user-icon-header-button  ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 3,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "roller-header-button small default wallet-button ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 4,
+        "tag": "BUTTON",
+        "text": "MOSTRAR MAIS",
+        "classes": "show-more-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 5,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "offers-list-header-button disabled",
+        "visible": true,
+        "enabled": false
+      },
+      {
+        "index": 6,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "offers-list-header-button ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "text": "Classificação de serviço\n4.6/5EXCELENTE",
+        "classes": "rectangle-badge rectangle-badge--small rectangle-badge-interactive",
+        "visible": true,
+        "enabled": true
+      }
+    ]
+  },
+  "all-surveys": {
+    "url": "https://rollercoin.com/pt/taskwall/all-surveys",
+    "title": "Your Offerwall | RollerCoin.com",
+    "button_count": 17,
+    "buttons": [
+      {
+        "index": 0,
+        "tag": "BUTTON",
+        "text": "GET",
+        "classes": "roller-header-button default cyan quest-btn ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 1,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "roller-header-button small default wallet-button ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 2,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "roller-header-button default default user-icon-header-button  ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 3,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "roller-header-button small default wallet-button ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 4,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 5,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 6,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 7,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 8,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 9,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 10,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 11,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 12,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "payout-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 13,
+        "tag": "BUTTON",
+        "text": "MOSTRAR MAIS",
+        "classes": "show-more-button",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 14,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "offers-list-header-button disabled",
+        "visible": true,
+        "enabled": false
+      },
+      {
+        "index": 15,
+        "tag": "BUTTON",
+        "text": "",
+        "classes": "offers-list-header-button ",
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "index": 16,
+        "tag": "BUTTON",
+        "text": "Classificação de serviço\n4.6/5EXCELENTE",
+        "classes": "rectangle-badge rectangle-badge--small rectangle-badge-interactive",
+        "visible": true,
+        "enabled": true
+      }
+    ]
+  }
+}

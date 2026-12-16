@@ -1,0 +1,13 @@
+{
+  "initial_url": "https://rollercoin.com/pt/taskwall/task-list",
+  "final_url": "https://rollercoin.com/pt/taskwall/task-list",
+  "initial_title": "Your Offerwall | RollerCoin.com",
+  "final_title": "Your Offerwall | RollerCoin.com",
+  "start_button_count": 10,
+  "new_pages_count": 1,
+  "new_pages_urls": [
+    "https://offers.cpx-research.com/index.php?app_id=9855&ext_user_id=6b1c5303dad6866007c63b91&survey_id=82924590&subid_1=survey"
+  ],
+  "frame_count": 3,
+  "total_requests": 473
+}

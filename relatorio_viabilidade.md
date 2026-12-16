@@ -1,0 +1,222 @@
+# 📊 Relatório de Viabilidade — Automação do Timewall RollerCoin
+
+**Projeto:** `rollercoin-timewall-eval`
+**Ferramenta:** Playwright (Python v1.66.0)
+**Local:** `C:\Users\Isaac\Desktop\cline\rollercoin-timewall-eval`
+**Objetivo:** Avaliar viabilidade de automatizar o timewall (offerwall) do RollerCoin para fins educacionais e locais
+
+---
+
+## 🎯 Resumo Executivo
+
+| Item | Resultado |
+|------|-----------|
+| **Acesso ao timewall** | ✅ Possível (via login + sessão salva) |
+| **URL do timewall** | `https://rollercoin.com/pt/taskwall` |
+| **Login obrigatório** | ✅ Sim |
+| **Clique em oferta funciona** | ✅ Sim — abre site externo (CPX Research) |
+| **Recompensa creditada automaticamente** | ❌ Não — depende de verificação externa |
+| **Anti-bot detectado** | ⚠️ Possível (iframe walletconnect, tracking Tokenstorm) |
+| **Viabilidade de automação completa** | 🔴 **Baixa** (exige interação em site de terceiros) |
+
+
+---
+
+## 🏗️ Estrutura do Projeto
+
+```
+rollercoin-timewall-eval/
+├── config.py                    # Configurações e seletores
+├── requirements.txt             # Dependências Python
+├── .gitignore                   # Arquivos ignorados
+├── relatorio_viabilidade.md     # Este relatório
+├── tests/
+│   ├── test_timewall_exploration.py    # Fase 1: setup inicial
+│   ├── test_timewall_phase2.py         # Fase 2: login manual
+│   ├── test_timewall_map.py            # Fase 2b: mapeamento seletores
+│   ├── test_timewall_with_session.py   # Fase 2c: sessão salva (storage_state)
+│   ├── test_taskwall_routes.py         # Fase 3b: rotas internas
+│   ├── test_pof_click_offer.py         # Fase 4: prova de conceito (clique)
+│   ├── analyze_taskwall.py             # Análise de HTML
+│   └── helpers/
+│       └── selectors.py              # Seletores mapeados
+├── artifacts/
+│   ├── screenshots/            # 28 screenshots capturados
+│   ├── traces/                 # 5 traces do Playwright
+│   ├── videos/                 # 3 vídeos de execução
+│   └── storage_state.json      # Sessão de login salva (reusável)
+```
+
+---
+
+## 🔍 Descobertas Técnicas
+
+### 1. Fluxo de Autenticação
+
+O RollerCoin exige login obrigatório para acessar o timewall. O fluxo é:
+
+1. Acessar `https://rollercoin.com/pt/iframe?code=timewall&content_type=offers`
+2. Redirecionamento automático para `https://rollercoin.com/pt/sign-in`
+
+---
+
+## ⚠️ Barreiras para Automação
+
+### 1. 🔴 Bloqueador Principal: Site de Terceiros
+
+O clique em uma oferta **não acontece dentro do RollerCoin**. Ele abre um site externo (ex: CPX Research, Tokenstorm, etc.). Isso significa que:
+
+- A automação precisaria controlar navegadores em domínios externos
+- Cada provedor de oferta tem sua própria interface e proteções
+- Não há controle sobre se a recompensa será creditada
+
+### 2. 🟡 Login Obrigatório
+
+- Exige credenciais válidas do RollerCoin
+- Exige verificação por email (código temporário)
+- Não há acesso anônimo/convidado ao timewall
+
+### 3. 🟡 Proteções Potenciais
+
+- Iframe `verify.walletconnect.com` detectado
+- Tracking de eventos via `tokenstorm.com`
+- Possível fingerprinting e detecção de automação
+
+### 4. 🟡 Recompensa Não Garantida
+
+Mesmo completando a oferta no site externo, a recompensa em RLT só é creditada após validação do provedor externo — processo fora do controle da automação.
+
+---
+
+## ✅ O Que É Possível Automatizar
+
+| Tarefa | Viabilidade | Observações |
+|--------|-------------|-------------|
+| Fazer login e salvar sessão | ✅ Alta | `storage_state.json` funciona |
+| Navegar para o taskwall | ✅ Alta | URL direta funciona |
+| Listar ofertas disponíveis | ✅ Alta | Botões "COMEÇAR"/"CLAIM" detectáveis |
+| Clicar em uma oferta | ✅ Alta | Abre site externo automaticamente |
+| Completar oferta externamente | 🔴 Baixa | Depende do provedor (CPX, etc.) |
+| Verificar crédito de recompensa | 🔴 Baixa | Validação externa, não controlável |
+
+---
+
+## 📄 Recomendações
+
+### Para fins educacionais (locais):
+
+1. **Use o `storage_state.json`** para evitar fazer login toda vez
+2. **Navegue para `https://rollercoin.com/pt/taskwall/task-list`** para listar ofertas
+3. **Use seletores `:has-text('COMEÇAR')` ou `:has-text('CLAIM')`** para encontrar botões de oferta
+4. **Esteja ciente de que o clique abrirá sites externos** — não espere automação completa dentro do RollerCoin
+
+### Código de exemplo (mínimo):
+
+```python
+from playwright.sync_api import sync_playwright
+from config import STORAGE_STATE_PATH, TASKWALL_LIST_URL, HEADLESS, SLOW_MO
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=HEADLESS, slow_mo=SLOW_MO)
+    context = browser.new_context(storage_state=STORAGE_STATE_PATH)
+    page = context.new_page()
+    page.goto(TASKWALL_LIST_URL)
+    
+    # Clica no primeiro botão "COMEÇAR"
+    btn = page.locator(":has-text('COMEÇAR')").first
+    btn.click()
+    
+    # Observa o que acontece (abre aba externa)
+    browser.close()
+```
+
+---
+
+## ⚖️ Aviso Legal
+
+Este projeto foi desenvolvido **estritamente para fins educacionais e locais**. O usuário é responsável por:
+
+- Respeitar os Termos de Serviço do RollerCoin
+- Não violar políticas dos provedores de oferta externos (CPX Research, etc.)
+- Não usar automação para fraudar recompensas
+- Usar apenas contas próprias e autorizadas
+
+A automação de interações com sites de terceiros (como CPX Research) pode violar seus Termos de Serviço individualmente.
+
+---
+
+## 📁 Arquivos Principais Gerados
+
+| Arquivo | Descrição |
+|---------|-----------|
+| `artifacts/storage_state.json` | Sessão de login salva (reusável) |
+| `artifacts/screenshots/pof_results.json` | Resultados da prova de conceito |
+| `artifacts/screenshots/mapping_results_routes.json` | Mapeamento de rotas e botões |
+| `artifacts/traces/trace_pof.zip` | Trace detalhado do clique em oferta |
+| `artifacts/videos/page@*.webm` | Vídeos de execução |
+
+---
+
+## 🔄 Próximos Passos (Opcional)
+
+Se desejar continuar a exploração:
+
+1. Testar se o `storage_state.json` persiste entre execuções (login não necessário)
+2. Investigar se há API direta do RollerCoin para listar/criar ofertas (inspecionar requisições XHR)
+3. Testar detecção anti-bot executando em modo headless vs headful
+4. Mapear o fluxo completo de uma oferta específica (clique → site externo → conclusão → crédito)
+
+---
+
+**Fim do relatório**
+3. Login com credenciais + verificação por email (código temporário)
+4. Após login, redirecionamento para `https://rollercoin.com/pt/game`
+5. Sessão salva em `storage_state.json` (16KB) — pode ser reusada
+
+**Método de login:** Email + código temporário enviado por email (2FA por email)
+
+### 2. Estrutura do Timewall (Taskwall)
+
+O timewall não é uma página estática — é uma SPA (React) com rotas dinâmicas:
+
+| Rota | Descrição | Botões | Ofertas visíveis |
+|------|-----------|--------|------------------|
+| `/pt/taskwall` | Página principal | 16 | Carregadas dinamicamente |
+| `/pt/taskwall/task-list` | Lista de tarefas | 16 | 10× "COMEÇAR" |
+| `/pt/taskwall/all-tasks` | Todas as tarefas | 8 | 13× "CLAIM" |
+| `/pt/taskwall/all-surveys` | Todas as pesquisas | 17 | 13× "CLAIM" |
+| `/pt/taskwall/leaderboard` | Ranking | — | — |
+| `/pt/taskwall/my-taskwall` | Minhas tarefas | — | — |
+| `/pt/taskwall/how-it-works` | Como funciona | — | — |
+| `/pt/taskwall/lootboxes` | Loot boxes | — | — |
+
+### 3. Prova de Conceito — Clique em Oferta
+
+Ao clicar em um botão "COMEÇAR" na task-list:
+
+```
+Evento detectado: Nova aba aberta
+URL externa: https://offers.cpx-research.com/index.php?app_id=9855&...
+Provedor: CPX Research (site de pesquisas de terceiros)
+```
+
+**Detalhes técnicos:**
+- 473 requisições de rede capturadas
+- 58 requisições relacionadas a ofertas
+- Tracking API: `offerwalltracking.tokenstorm.com/api/event?eventName=offer_impression&offerId=...&providerId=...`
+- 3 frames detectados (incluindo `verify.walletconnect.com`)
+- Nenhum modal interno — navegador redireciona para site externo
+
+### 4. Botões Identificados na Taskwall
+
+| Seletor | Contagem | Descrição |
+|---------|----------|-----------|
+| `.payout-button` | 5-6 | Botões de resgate de recompensa |
+| `.offers-list-header-button` | 4 | Filtros de categoria de oferta |
+| `:has-text('COMEÇAR')` | 10 | Botões para iniciar ofertas |
+| `:has-text('CLAIM')` | 13 | Botões para reivindicar recompensa |
+| `:has-text('COMPLETAR')` | 14 | Botões para completar tarefa |
+| `.show-more-button` | 1 | Carregar mais ofertas |
+| `.roller-button.default.cyan.quest-btn` | 1 | Botão "GET" no header |
+
+---

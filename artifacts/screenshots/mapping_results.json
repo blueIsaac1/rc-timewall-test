@@ -1,0 +1,43 @@
+{
+  "url": "https://rollercoin.com/pt/sign-in?code=timewall&content_type=offers",
+  "title": "Log In | RollerCoin.com",
+  "is_login_page": true,
+  "selectors": {
+    "campaign_card": {
+      "selector": ".campaign-card, .offer-card, [data-testid='campaign-card']",
+      "count": 0,
+      "found": false
+    },
+    "view_button": {
+      "selector": "button:has-text('VIEW'), button:has-text('Ver'), [data-testid='view-button']",
+      "count": 0,
+      "found": false
+    },
+    "duration_text": {
+      "selector": "text=5 sec, text=seg, .duration, [data-testid='duration']",
+      "count": 0,
+      "found": false
+    },
+    "reward_text": {
+      "selector": "text=RLT, .reward, [data-testid='reward']",
+      "count": 0,
+      "found": false
+    },
+    "campaign_id": {
+      "selector": "text=Campaign ID:, [data-testid='campaign-id']",
+      "count": 0,
+      "found": false
+    },
+    "timewall_logo": {
+      "selector": "img[alt*='timewall'], img[alt*='Timewall'], .timewall-logo",
+      "count": 0,
+      "found": false
+    },
+    "disclaimer": {
+      "selector": ".disclaimer, .disclaimer-text",
+      "count": 0,
+      "found": false
+    }
+  },
+  "button_count": 4
+}
