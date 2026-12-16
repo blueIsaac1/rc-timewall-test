@@ -1,5 +1,5 @@
 """
-Fase 6 — Mapeamento das seções /surveys, /tasks e /games do timewall (somente leitura)
+Fase 6 — Mapeamento das seções do timewall (somente leitura)
 
 Abre o timewall com a sessão salva e navega o iframe para cada seção, sem clicar.
 Por seção grava artifacts/screenshots/timewall_<secao>_mapping.json com:
@@ -7,8 +7,9 @@ Por seção grava artifacts/screenshots/timewall_<secao>_mapping.json com:
 - frequência de classes de card/lista e amostra dos primeiros cards (texto curto);
 - inventário de botões/links (sem clique) e requisições do timewall.io (sanitizadas).
 
-A aba /clicks fica fora do escopo: cada clique é visualização de anúncio paga por
-anunciante, e automação geraria tráfego falso. O script recusa mapeá-la.
+/clicks e /bonus-clicks são só lidas (quantos anúncios, recompensa, duração, disponibilidade),
+como qualquer visitante abrindo a página. Nada é clicado: cada clique é visualização paga
+por anunciante, e automação geraria tráfego falso. O fluxo de clique não é analisado.
 """
 import json
 import os
@@ -24,8 +25,7 @@ from tests.helpers.timewall import (
     FRAME_WAIT_SECONDS, list_buttons, network_collector, sanitize_url, wait_timewall_frame,
 )
 
-SECTIONS = ["/surveys", "/tasks", "/games"]
-OUT_OF_SCOPE = {"/clicks", "/bonus-clicks"}   # anúncio pago por visualização
+SECTIONS = ["/surveys", "/tasks", "/games", "/clicks", "/bonus-clicks"]
 SETTLE_MS = 5000
 READY_WAIT_MS = 20000
 SAMPLE_CARDS = 5
@@ -98,8 +98,6 @@ def section_url(frame_url, path):
 
 def map_section(page, frame, path, network):
     name = path.strip("/")
-    if path in OUT_OF_SCOPE:
-        raise ValueError(f"{path} está fora do escopo (anúncio pago por visualização).")
 
     start = len(network)
     print(f"\n[INFO] Seção {path}")
@@ -145,8 +143,9 @@ def map_section(page, frame, path, network):
 def run_sections():
     network, on_response = network_collector()
     with sync_playwright() as p:
-        browser, context, page = open_context(p, record=False)
+        browser, context, page = open_context(p)
         page.on("response", on_response)
+        session_ok = False
         try:
             print(f"[INFO] Abrindo: {TIMEWALL_URL}")
             page.goto(TIMEWALL_URL, wait_until="domcontentloaded")
@@ -154,6 +153,7 @@ def run_sections():
             if session_expired(page):
                 print("[ERRO] Sessão expirada. Rode tests/test_timewall_with_session.py.")
                 return
+            session_ok = True
             frame = wait_timewall_frame(page)
             if frame is None:
                 print(f"[ERRO] Nenhum frame de {TIMEWALL_DOMAIN} em {FRAME_WAIT_SECONDS}s.")
@@ -164,7 +164,7 @@ def run_sections():
                 except Exception as e:
                     print(f"[ERRO] {path}: {e}")
         finally:
-            close_context(browser, context)
+            close_context(browser, context, trace_name="trace_sections", save_state=session_ok)
 
 
 if __name__ == "__main__":

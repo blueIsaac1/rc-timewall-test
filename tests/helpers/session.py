@@ -34,8 +34,15 @@ def open_context(p, record=True):
     return browser, context, page
 
 
-def close_context(browser, context, trace_name=None):
-    """Salva o trace (se houver nome) e fecha tudo."""
+def close_context(browser, context, trace_name=None, save_state=False):
+    """Salva o trace (se houver nome), regrava a sessão (se válida) e fecha tudo.
+
+    save_state=True guarda o token renovado pelo site durante a rodada, para a
+    sessão não expirar entre execuções. Só passe True se a sessão foi validada.
+    """
+    if save_state:
+        context.storage_state(path=STORAGE_STATE_PATH)
+        print(f"[INFO] Sessão atualizada em: {STORAGE_STATE_PATH}")
     if trace_name:
         path = os.path.join(TRACES_DIR, f"{trace_name}.zip")
         context.tracing.stop(path=path)

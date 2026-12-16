@@ -38,7 +38,7 @@ python -m playwright install chromium
 | `tests/test_taskwall_routes.py` | 3b | Rotas do taskwall e rede |
 | `tests/test_pof_click_offer.py` | 4 | Legado: prova de conceito que clicava em oferta (fora do escopo, não evoluir) |
 | `tests/test_iframe_exploration.py` | 5 | Mapeia a página featured do iframe do timewall.io, só lendo |
-| `tests/test_timewall_sections.py` | 6 | **Atual:** mapeia /surveys, /tasks e /games, só lendo (recusa /clicks) |
+| `tests/test_timewall_sections.py` | 6 | **Atual:** mapeia /surveys, /tasks, /games, /clicks e /bonus-clicks, só lendo (nunca clica) |
 | `tests/analyze_taskwall.py` | — | Análise offline do HTML salvo |
 
 Os arquivos `tests/*.py` são scripts de exploração, não testes do pytest. Rode cada um com `python tests/<script>.py`, de qualquer pasta, porque os caminhos vêm do `config.py`.

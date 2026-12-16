@@ -113,6 +113,7 @@ def run_iframe_exploration():
     with sync_playwright() as p:
         browser, context, page = open_context(p)
         page.on("response", on_response)
+        session_ok = False
         try:
             print(f"[INFO] Abrindo: {TIMEWALL_URL}")
             page.goto(TIMEWALL_URL, wait_until="domcontentloaded")
@@ -122,6 +123,7 @@ def run_iframe_exploration():
                 print("[ERRO] Sessão expirada (redirecionou para /sign-in).")
                 print("       Rode tests/test_timewall_with_session.py para renovar o login.")
                 return
+            session_ok = True
 
             page.screenshot(path=os.path.join(SCREENSHOTS_DIR, "14_iframe_main_page.png"), full_page=True)
 
@@ -181,7 +183,7 @@ def run_iframe_exploration():
             print(f"[INFO] Requisições do {TIMEWALL_DOMAIN}: {len(network)}")
             print(f"[INFO] Mapeamento salvo em: {OUTPUT_JSON}")
         finally:
-            close_context(browser, context, trace_name="trace_iframe")
+            close_context(browser, context, trace_name="trace_iframe", save_state=session_ok)
 
 
 if __name__ == "__main__":
