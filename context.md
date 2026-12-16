@@ -18,6 +18,10 @@ Escopo atual: **mapear o iframe do timewall.io, só lendo** (sem clicar em ofert
 
 | `tests/analyze_taskwall.py` | — | ✅ | Analisa o HTML salvo do taskwall |
 
+| `tests/collect_timewall.py` | 7a | ✅ 1ª coleta em 2026-12-16 | Coleta só leitura de 11 páginas em `artifacts/collect/runs/` (fora do git), sem token, uid ou link completo |
+
+| `tests/collect_to_csv.py` | 7a | ✅ | CSVs para análise em `artifacts/collect/csv/` |
+
 | `tests/analyze_defenses.py` | — | ✅ | Consolida as camadas de defesa (chave `defenses` dos `*_mapping.json`) em `defenses_summary.json` |
 
 Código comum: `config.py` (caminhos absolutos a partir da raiz, URLs, seletores) e `tests/helpers/session.py` (`open_context`, `close_context`, `ensure_dirs`, `session_expired`) e `tests/helpers/timewall.py` (`sanitize_url`, `wait_timewall_frame`, `list_buttons`, `network_collector`).
@@ -100,6 +104,9 @@ selectors_iframe = {
 - **Anti-bot presente:** Cloudflare challenge-platform (jsd), `users/verisoul-auth` (Verisoul, detecção de conta falsa/bot) e `v2.timewall.io` (`bhve.js`, `/collect`, `/s/c`, coleta de comportamento). Isso reforça a conclusão do relatório.
 - O conteúdo carrega depois do networkidle: o script espera o click sair de "Loading Click..." e os placeholders de task sumirem antes de salvar.
 
+## ⚠️ Termos do timewall
+Os ToS proíbem "bots, auto-clickers, or external scripts anywhere on the website". Mesmo só lendo, estes scripts se enquadram, então use só a conta de teste e baixa frequência. Os trechos estão no relatório ("O que os Termos de Serviço Dizem").
+
 ## 🔐 Sessão
 - Fica em `artifacts/storage_state.json`, ignorada pelo git (`storage_state*`). **Nunca commitar.** Tem cookies e token reais.
 - O token de acesso fica no localStorage (`token`/`refreshToken`) e expira. Em 2026-12-16 a sessão trazida da outra máquina estava expirada e foi renovada no mesmo dia.

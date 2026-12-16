@@ -13,9 +13,7 @@ por anunciante, e automação geraria tráfego falso. O fluxo de clique não é 
 """
 import json
 import os
-import re
 import sys
-from urllib.parse import urlsplit, urlunsplit
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -23,17 +21,14 @@ from playwright.sync_api import sync_playwright
 from config import SCREENSHOTS_DIR, TIMEWALL_DOMAIN, TIMEWALL_URL
 from tests.helpers.session import close_context, open_context, session_expired
 from tests.helpers.timewall import (
-    FRAME_WAIT_SECONDS, classify_defenses, list_buttons, network_collector, sanitize_url,
-    wait_timewall_frame,
+    FRAME_WAIT_SECONDS, classify_defenses, goto_section, list_buttons, network_collector,
+    sanitize_url, short_error, wait_featured, wait_timewall_frame,
 )
 
 SECTIONS = ["/surveys", "/tasks", "/games", "/clicks", "/bonus-clicks"]
 SETTLE_MS = 5000
 READY_WAIT_MS = 20000
 SAMPLE_CARDS = 5
-
-READY_JS = """() => [...document.querySelectorAll("[class*='skeleton'], [class*='loading'], .uk-spinner")]
-  .filter(el => el.offsetWidth || el.offsetHeight).length === 0"""
 
 # Estrutura genérica da seção, só leitura (texto, classes, nomes de campo; nenhum valor de input).
 SECTION_JS = r"""
@@ -99,35 +94,12 @@ SECTION_JS = r"""
 """
 
 
-def section_url(frame_url, path):
-    """Mesma origem e query do iframe atual, trocando só o caminho (valores não são gravados)."""
-    parts = urlsplit(frame_url)
-    return urlunsplit((parts.scheme, parts.netloc, path, parts.query, ""))
-
-
 def map_section(page, frame, path, network):
     name = path.strip("/")
 
     start = len(network)
     print(f"\n[INFO] Seção {path}")
-    for attempt in (1, 2):
-        try:
-            frame.goto(section_url(frame.url, path), wait_until="domcontentloaded")
-            break
-        except Exception as e:
-            if attempt == 2 or "interrupted" not in str(e):
-                raise
-            print("[AVISO] navegação interrompida por redirect do próprio iframe; tentando de novo.")
-            page.wait_for_timeout(3000)
-    try:
-        frame.wait_for_load_state("networkidle", timeout=15000)
-    except Exception:
-        print("[AVISO] networkidle não veio em 15s; seguindo.")
-    page.wait_for_timeout(SETTLE_MS)
-    try:
-        frame.wait_for_function(READY_JS, timeout=READY_WAIT_MS)
-    except Exception:
-        print("[AVISO] ainda há placeholder de carregamento visível; salvando o que há.")
+    goto_section(page, frame, path, SETTLE_MS, READY_WAIT_MS)
 
     # HTML fica fora do git (*_content.html): pode conter CSRF/JWT da sessão
     with open(os.path.join(SCREENSHOTS_DIR, f"timewall_{name}_content.html"), "w", encoding="utf-8") as f:
@@ -177,17 +149,12 @@ def run_sections(sections=SECTIONS):
             if frame is None:
                 print(f"[ERRO] Nenhum frame de {TIMEWALL_DOMAIN} em {FRAME_WAIT_SECONDS}s.")
                 return
-            try:  # o iframe se redireciona para /featured logo após abrir
-                frame.wait_for_url("**/featured**", timeout=20000)
-                frame.wait_for_load_state("domcontentloaded")
-            except Exception:
-                print("[AVISO] iframe não chegou em /featured em 20s; seguindo.")
+            wait_featured(frame)
             for path in sections:
                 try:
                     map_section(page, frame, path, network)
-                except Exception as e:  # mensagem sem query string (tem uid/oid)
-                    msg = re.sub(r"\?[^\s\"']*", "?…", str(e).splitlines()[0])
-                    print(f"[ERRO] {path}: {type(e).__name__}: {msg}")
+                except Exception as e:
+                    print(f"[ERRO] {path}: {short_error(e)}")
         finally:
             close_context(browser, context, trace_name="trace_sections", save_state=session_ok)
 

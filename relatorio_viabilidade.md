@@ -156,6 +156,25 @@ Mapeamento só de leitura: nenhuma oferta, botão ou captcha foi clicado ou reso
 
 ---
 
+## 📜 O que os Termos de Serviço Dizem (coletado em 2026-12-16)
+
+Trechos de `timewall.io/termsofservice`, coletados pela Fase 7a (texto completo local em `artifacts/collect/pages/termsofservice.txt`):
+
+- "You must not use bots, auto-clickers, or external scripts anywhere on the website."
+- "You must not use any VPN/Proxy to register for TimeWall, or use a VPN/Proxy whilst inside of TimeWall to perform tasks."
+- "You must not use multiple devices or browser emulators" / "You must not create multiple accounts."
+- "TimeWall may apply chargebacks to your account if an advertiser rejects leads due to fraud, false information, or any reason whatsoever."
+- "You understand that cheating our system will result in your account being disabled, with all earnings removed, with no second chances or warnings."
+- "You must not [...] reverse engineer or attempt to extract the source code of any software."
+
+**Implicações:**
+- Os termos proíbem explicitamente bots, auto-clickers e scripts externos em qualquer parte do site, e preveem estorno (chargeback) quando o anunciante rejeita o lead.
+- A regra vale também para este estudo. **Mesmo só lendo, os scripts deste repo são "external scripts" no site** e põem a conta de teste em risco. Por isso a coleta é de baixa frequência (mínimo de 30 min), roda numa conta de teste e serve só para estudo.
+- **Bônus (`/bonus-clicks`):** a cada 2 h, exige pelo menos 0,16 RLT ganhos nos últimos 7 dias (sem contar bônus) e paga 0,07% desses ganhos, com mínimo de 0,003 e máximo de 1,6 RLT.
+- **`/history`** mostra cada crédito com início, aprovação, status e CompletionID. Os clicks e o daily streak aparecem aprovados na hora; as tasks têm fluxo de aprovação com os status Pending, Approved, Rejected, Rejected by the Advertiser e Disputed.
+
+---
+
 ## 🛡️ Como a Proteção Funciona
 
 Esta seção descreve, no nível conceitual, como sites de clique pago e offerwalls costumam separar uma pessoa de um robô. Ela liga cada camada ao que o mapeamento só de leitura observou na rede do timewall (Fases 5 e 6, 2026-12-16). O fluxo específico de clique e validação do timewall **não** foi analisado, porque está fora do escopo do estudo.

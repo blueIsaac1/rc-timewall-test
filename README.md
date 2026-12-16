@@ -41,6 +41,8 @@ python -m playwright install chromium
 | `tests/test_timewall_sections.py` | 6 | **Atual:** mapeia /surveys, /tasks, /games, /clicks e /bonus-clicks, só lendo (nunca clica) |
 | `tests/analyze_taskwall.py` | — | Análise offline do HTML salvo |
 | `tests/analyze_defenses.py` | — | Resumo offline das camadas de defesa vistas nos `*_mapping.json` |
+| `tests/collect_timewall.py` | 7a | Coleta só leitura (featured, surveys, clicks/Turnstile, bônus, history, submissions, textos e termos) em `artifacts/collect/runs/`; `--every N` (mín. 30 min) |
+| `tests/collect_to_csv.py` | 7a | Consolida as coletas em CSVs em `artifacts/collect/csv/` |
 
 Os arquivos `tests/*.py` são scripts de exploração, não testes do pytest. Rode cada um com `python tests/<script>.py`, de qualquer pasta, porque os caminhos vêm do `config.py`.
 
@@ -52,6 +54,7 @@ Os arquivos `tests/*.py` são scripts de exploração, não testes do pytest. Ro
 | `artifacts/videos/` | Vídeos das execuções | não |
 | `artifacts/traces/` | Traces do Playwright (`playwright show-trace <zip>`) | não |
 | `artifacts/storage_state.json` | Sessão de login | **nunca** |
+| `artifacts/collect/` | Coletas da Fase 7a (inclui seu histórico de ganhos) | não, só local |
 
 ## Estrutura
 

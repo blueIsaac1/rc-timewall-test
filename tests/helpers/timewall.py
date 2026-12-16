@@ -1,6 +1,7 @@
 """Funções comuns de leitura do iframe do timewall (sem clique, sem preenchimento)."""
+import re
 import time
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlsplit, urlunsplit
 
 from config import TIMEWALL_DOMAIN
 
@@ -94,3 +95,51 @@ def network_collector():
         network.append(entry)
 
     return network, on_response
+
+
+READY_JS = """() => [...document.querySelectorAll("[class*='skeleton'], [class*='loading'], .uk-spinner")]
+  .filter(el => el.offsetWidth || el.offsetHeight).length === 0"""
+
+
+def section_url(frame_url, path):
+    """Mesma origem e query do iframe atual, trocando só o caminho (valores não são gravados)."""
+    parts = urlsplit(frame_url)
+    return urlunsplit((parts.scheme, parts.netloc, path, parts.query, ""))
+
+
+def wait_featured(frame):
+    """O iframe se redireciona para /featured logo após abrir; espera isso antes de navegar."""
+    try:
+        frame.wait_for_url("**/featured**", timeout=20000)
+        frame.wait_for_load_state("domcontentloaded")
+        return True
+    except Exception:
+        print("[AVISO] iframe não chegou em /featured em 20s; seguindo.")
+        return False
+
+
+def goto_section(page, frame, path, settle_ms=5000, ready_ms=20000):
+    """Leva o iframe para `path` (sem clicar em nada) e espera o conteúdo assentar."""
+    for attempt in (1, 2):
+        try:
+            frame.goto(section_url(frame.url, path), wait_until="domcontentloaded")
+            break
+        except Exception as e:
+            if attempt == 2 or "interrupted" not in str(e):
+                raise
+            print("[AVISO] navegação interrompida por redirect do próprio iframe; tentando de novo.")
+            page.wait_for_timeout(3000)
+    try:
+        frame.wait_for_load_state("networkidle", timeout=15000)
+    except Exception:
+        pass
+    page.wait_for_timeout(settle_ms)
+    try:
+        frame.wait_for_function(READY_JS, timeout=ready_ms)
+    except Exception:
+        pass
+
+
+def short_error(e):
+    """Primeira linha do erro, sem query string (pode ter uid/oid)."""
+    return f"{type(e).__name__}: " + re.sub(r"\?[^\s\"']*", "?…", str(e).splitlines()[0] if str(e) else "")
