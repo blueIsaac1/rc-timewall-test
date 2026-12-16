@@ -1,0 +1,1899 @@
+{
+  "page_url": {
+    "host": "rollercoin.com",
+    "path": "/pt/iframe",
+    "query_params": [
+      "code",
+      "content_type"
+    ]
+  },
+  "frames": [
+    {
+      "name": "",
+      "host": "rollercoin.com",
+      "path": "/pt/iframe",
+      "query_params": [
+        "code",
+        "content_type"
+      ]
+    },
+    {
+      "name": "_hjSafeContext_13644171",
+      "host": "",
+      "path": "blank",
+      "query_params": []
+    },
+    {
+      "name": "",
+      "host": "verify.walletconnect.com",
+      "path": "/ed221f68daf050061c1aa2ef0258d5dd",
+      "query_params": []
+    },
+    {
+      "name": "twentry|https://timewall.io/users/login?oid=be455c99775e8768&uid=6b1c5303dad6866007c63b91",
+      "host": "timewall.io",
+      "path": "/featured",
+      "query_params": [
+        "iframe"
+      ]
+    }
+  ],
+  "timewall_frame": {
+    "host": "timewall.io",
+    "path": "/featured",
+    "query_params": [
+      "iframe"
+    ]
+  },
+  "frame_title": "TimeWall",
+  "click": {
+    "title": "NEW buy points tab is live",
+    "campaign_id": "122319",
+    "reward": "0.002 RLT",
+    "duration_sec": "5",
+    "view_button_present": true,
+    "view_button_target": "_blank",
+    "unavailable_visible": false
+  },
+  "carousels": [
+    {
+      "title": "Surveys",
+      "items": 15
+    },
+    {
+      "title": "Tasks",
+      "items": 30
+    },
+    {
+      "title": "Games",
+      "items": 15
+    }
+  ],
+  "surveys": [
+    {
+      "visible": true,
+      "points": "0.347",
+      "time": "6 mins"
+    },
+    {
+      "visible": true,
+      "points": "1.187",
+      "time": "17 mins"
+    },
+    {
+      "visible": true,
+      "points": "3.36",
+      "time": "15 mins"
+    },
+    {
+      "visible": true,
+      "points": "0.448",
+      "time": "20 mins"
+    },
+    {
+      "visible": true,
+      "points": "0.28",
+      "time": "1 mins"
+    },
+    {
+      "visible": true,
+      "points": "0.381",
+      "time": "6 mins"
+    },
+    {
+      "visible": true,
+      "points": "1.68",
+      "time": "12 mins"
+    },
+    {
+      "visible": true,
+      "points": "0.101",
+      "time": "20 mins"
+    },
+    {
+      "visible": true,
+      "points": "0.997",
+      "time": "15 mins"
+    },
+    {
+      "visible": true,
+      "points": "3.36",
+      "time": "10 mins"
+    },
+    {
+      "visible": true,
+      "points": "0.526",
+      "time": "10 mins"
+    },
+    {
+      "visible": true,
+      "points": "0.37",
+      "time": "10 mins"
+    },
+    {
+      "visible": true,
+      "points": "0.784",
+      "time": "8 mins"
+    },
+    {
+      "visible": true,
+      "points": "0.314",
+      "time": "9 mins"
+    },
+    {
+      "visible": true,
+      "points": "1.904",
+      "time": "18 mins"
+    }
+  ],
+  "games": [
+    {
+      "visible": true,
+      "title": "Call of Dragons",
+      "points": "38.148 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Block Pop Party",
+      "points": "24.752 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Bubble Pop Legends",
+      "points": "25.76 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Clumsy Arrow",
+      "points": "28.32 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Crazy Aim",
+      "points": "98.288 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Dragon Down",
+      "points": "29.776 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Find the Teddy",
+      "points": "113.2 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Free My Cat",
+      "points": "84 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Frontline Platoon",
+      "points": "12.32 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Mochi Fall",
+      "points": "37.776 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "OneShot Pool",
+      "points": "37.072 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Risky Roller",
+      "points": "8.288 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Rocket Hit",
+      "points": "88.512 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Sushi Parade",
+      "points": "135.808 RLT",
+      "platform": null
+    },
+    {
+      "visible": true,
+      "title": "Swap Rush",
+      "points": "26.448 RLT",
+      "platform": null
+    }
+  ],
+  "tasks": [
+    {
+      "visible": true,
+      "title": "Offer: Sign Up",
+      "points": "0.246 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Register by google",
+      "points": "0.09 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Start Trading Today! Free Demo",
+      "points": "0.133 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Sign up to ySense and earn NEW Users ONLY",
+      "points": "1.201 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Register by google",
+      "points": "0.09 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Sign up + Engage",
+      "points": "1.187 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Join Quotex",
+      "points": "0.074 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Search on Google the requested Keyword & Find and Visit the Requested Website, stay for 1 min",
+      "points": "0.097 RLT"
+    },
+    {
+      "visible": true,
+      "title": "KingOpinion: Sign UP",
+      "points": "0.101 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Create New Gmail Account",
+      "points": "0.134 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Follow the Twitter Page",
+      "points": "0.011 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Search on Google the requested Keyword & Find and Visit the Requested Website, stay for 1 min",
+      "points": "0.046 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Follow Bitbase_Global on Twitter",
+      "points": "0.011 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Search on Google the requested Keyword & Find and Visit the Requested Website, stay for 1 min",
+      "points": "0.046 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Search on Google the requested Keyword & Find and Visit the Requested Website, stay for 1 min",
+      "points": "0.046 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Andrew King Subscribe",
+      "points": "0.011 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Search on Google the requested Keyword & Find and Visit the Requested Website, stay for 1 min",
+      "points": "0.046 RLT"
+    },
+    {
+      "visible": true,
+      "title": "YouTube search and watch #1458",
+      "points": "0.012 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Sign up Engage",
+      "points": "1.301 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Follow Facebook account",
+      "points": "0.011 RLT"
+    },
+    {
+      "visible": true,
+      "title": "SteadyEarner: Install Once, Earn Every Day",
+      "points": "0.078 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Follow Facebook account",
+      "points": "0.011 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Follow this X Account",
+      "points": "0.007 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Like a video",
+      "points": "0.007 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Allow Push Notifications for Gifts",
+      "points": "0.011 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Follow this X Account",
+      "points": "0.007 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Sign up and Install pawnsapp and earn",
+      "points": "0.179 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Watch a youtube Video",
+      "points": "0.002 RLT"
+    },
+    {
+      "visible": true,
+      "title": "Follow this X Account",
+      "points": "0.007 RLT"
+    },
+    {
+      "visible": true,
+      "title": "ViewCoins Best GPT App: Telegram Channel",
+      "points": "0.011 RLT"
+    }
+  ],
+  "menu": [
+    {
+      "text": "Show all in mailbox",
+      "path": "/mailbox"
+    },
+    {
+      "text": "Featured",
+      "path": "/featured"
+    },
+    {
+      "text": "Buy Points",
+      "path": "/buy-points"
+    },
+    {
+      "text": "Surveys",
+      "path": "/surveys"
+    },
+    {
+      "text": "View Tasks",
+      "path": "/tasks"
+    },
+    {
+      "text": "My Submissions",
+      "path": "/tasks/submissions"
+    },
+    {
+      "text": "My Disputes",
+      "path": "/tasks/disputes"
+    },
+    {
+      "text": "Clicks",
+      "path": "/clicks"
+    },
+    {
+      "text": "Games",
+      "path": "/games"
+    },
+    {
+      "text": "Bonus Clicks",
+      "path": "/bonus-clicks"
+    },
+    {
+      "text": "Daily Streak",
+      "path": "/daily-streak"
+    },
+    {
+      "text": "LadderNEW",
+      "path": "/ladder"
+    },
+    {
+      "text": "VIP",
+      "path": "/vip"
+    },
+    {
+      "text": "View Special Tasks",
+      "path": "/special-tasks"
+    },
+    {
+      "text": "My Submissions",
+      "path": "/special-tasks/submissions"
+    },
+    {
+      "text": "My Disputes",
+      "path": "/special-tasks/disputes"
+    },
+    {
+      "text": "History",
+      "path": "/history"
+    },
+    {
+      "text": "Redeem",
+      "path": "/withdraw"
+    },
+    {
+      "text": "My Profiles",
+      "path": "/profiles"
+    },
+    {
+      "text": "Inbox",
+      "path": "/mailbox"
+    },
+    {
+      "text": "Support",
+      "path": "/support"
+    },
+    {
+      "text": "Terms of Service",
+      "path": "/termsofservice"
+    },
+    {
+      "text": "Privacy Policy",
+      "path": "/privacypolicy"
+    },
+    {
+      "text": "View All",
+      "path": "/surveys"
+    },
+    {
+      "text": "View All",
+      "path": "/tasks"
+    },
+    {
+      "text": "View All",
+      "path": "/games"
+    }
+  ],
+  "selectors": {
+    "click_card": {
+      "selector": ".click-campaign-card",
+      "count": 1,
+      "found": true
+    },
+    "click_title": {
+      "selector": ".click-campaign-card .click-title",
+      "count": 1,
+      "found": true
+    },
+    "click_campaign_id": {
+      "selector": ".click-campaign-card .clickAdId",
+      "count": 1,
+      "found": true
+    },
+    "click_reward": {
+      "selector": ".click-campaign-card .click-rate-text",
+      "count": 1,
+      "found": true
+    },
+    "click_duration": {
+      "selector": ".click-campaign-card .clickTimer",
+      "count": 1,
+      "found": true
+    },
+    "click_view_button": {
+      "selector": ".click-campaign-card a.click-view-btn",
+      "count": 1,
+      "found": true
+    },
+    "clicks_unavailable": {
+      "selector": ".clicks-not-available",
+      "count": 1,
+      "found": true
+    },
+    "carousel_section": {
+      "selector": ".carousel-section",
+      "count": 3,
+      "found": true
+    },
+    "carousel_title": {
+      "selector": ".carousel-section .carousel-title",
+      "count": 3,
+      "found": true
+    },
+    "survey_card": {
+      "selector": ".featured-survey-card",
+      "count": 15,
+      "found": true
+    },
+    "survey_points": {
+      "selector": ".featured-survey-card-points-value",
+      "count": 15,
+      "found": true
+    },
+    "survey_time": {
+      "selector": ".featured-survey-card-time",
+      "count": 15,
+      "found": true
+    },
+    "game_card": {
+      "selector": ".featured-game-card",
+      "count": 15,
+      "found": true
+    },
+    "game_title": {
+      "selector": ".featured-game-card-title",
+      "count": 15,
+      "found": true
+    },
+    "game_points": {
+      "selector": ".featured-game-card-points",
+      "count": 15,
+      "found": true
+    },
+    "task_card": {
+      "selector": ".featured-task-card",
+      "count": 30,
+      "found": true
+    },
+    "task_title": {
+      "selector": ".featured-task-card-title",
+      "count": 30,
+      "found": true
+    },
+    "task_points": {
+      "selector": ".featured-task-card-points",
+      "count": 30,
+      "found": true
+    }
+  },
+  "buttons": {
+    "total": 87,
+    "items": [
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "uk-navbar-toggle uk-visible@m",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "uk-navbar-toggle uk-hidden@m uk-padding-remove-left",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Show all in mailbox",
+        "classes": "uk-flex uk-text-small sc-padding-small-ends sc-padding-medium",
+        "href": {
+          "host": "",
+          "path": "/mailbox",
+          "query_params": []
+        },
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "disabled",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "Clear all",
+        "classes": "sc-button sc-button-default sc-button-outline sc-button-mini sc-js-clear-alerts",
+        "href": null,
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "sc-js-offcanvas-toggle md-color-white uk-margin-left uk-hidden@l",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Featured",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/featured",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Buy Points",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/buy-points",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Surveys",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/surveys",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Tasks",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "View Tasks",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/tasks",
+          "query_params": []
+        },
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "My Submissions",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/tasks/submissions",
+          "query_params": []
+        },
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "My Disputes",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/tasks/disputes",
+          "query_params": []
+        },
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Clicks",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/clicks",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Games",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/games",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Bonus Clicks",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/bonus-clicks",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Daily Streak",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/daily-streak",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "LadderNEW",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/ladder",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "VIP",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/vip",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Special Tasks",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "View Special Tasks",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/special-tasks",
+          "query_params": []
+        },
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "My Submissions",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/special-tasks/submissions",
+          "query_params": []
+        },
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "My Disputes",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/special-tasks/disputes",
+          "query_params": []
+        },
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "History",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/history",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Redeem",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/withdraw",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "My Profiles",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/profiles",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Inbox",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/mailbox",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Support",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/support",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Terms of Service",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/termsofservice",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "Privacy Policy",
+        "classes": "",
+        "href": {
+          "host": "",
+          "path": "/privacypolicy",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "uk-alert-close uk-icon uk-close iframeMessageClose",
+        "href": null,
+        "visible": false,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "View All",
+        "classes": "carousel-view-all",
+        "href": {
+          "host": "",
+          "path": "/surveys",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "a",
+        "text": "",
+        "classes": "StartSurvey",
+        "href": {
+          "host": "",
+          "path": "",
+          "query_params": []
+        },
+        "visible": true,
+        "enabled": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "classes": "featured-survey-card-button StartSurvey attemptSurvey",
+        "href": null,
+        "visible": true,
+        "enabled": true
+      }
+    ]
+  },
+  "network": [
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "document",
+      "host": "timewall.io",
+      "path": "/users/login",
+      "query_params": [
+        "oid",
+        "uid"
+      ]
+    },
+    {
+      "method": "GET",
+      "status": 302,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+      "query_params": [
+        "ray"
+      ]
+    },
+    {
+      "method": "POST",
+      "status": 204,
+      "type": "xhr",
+      "host": "timewall.io",
+      "path": "/cdn-cgi/rum",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/cdn-cgi/challenge-platform/h/g/scripts/jsd/17ee31ac63b7/main.js",
+      "query_params": [
+        "ray"
+      ]
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "fetch",
+      "host": "timewall.io",
+      "path": "/users/session-check",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "xhr",
+      "host": "timewall.io",
+      "path": "/cdn-cgi/challenge-platform/h/g/jsd/oneshot/17ee31ac63b7/0.5940453028236111:1797447940:TcfA7sj3uaZoeNyZ01y88csVCikCrEiGmbtWmklaa6I/a6b054f4bab3240e",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "document",
+      "host": "timewall.io",
+      "path": "/featured",
+      "query_params": [
+        "iframe"
+      ]
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/materialdesignicons.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/datatables.min.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/node_modules/uikit/dist/css/uikit.min.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/fonts/sourceCodePro_base64.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/main.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/themes/themes_combined.min.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/fonts/roboto_base64.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/flags/flags.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/node_modules/select2/dist/css/select2.min.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/plugins/select2.min.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/vendor/select2/select2.min.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/bootstrap-multiselect.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/jquery-ui.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/plugins/style_switcher.min.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/vendor/polyfills.min.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/common.js",
+      "query_params": [
+        "v"
+      ]
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/lite-table.js",
+      "query_params": [
+        "v"
+      ]
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/jquery-2.2.4.min.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/vendor/loadjs.min.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/uikit.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "stylesheet",
+      "host": "timewall.io",
+      "path": "/css/fonts/mdi_fonts.css",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/views/components/overlay.min.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/style_switcher.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/scutum_common.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/notify.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/node_modules/select2/dist/js/select2.min.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/vendor.min.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/views/components/buttons.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/bootstrap-multiselect.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/vendor/select2/select2.min.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/bootstrap.bundle-4.5.2.min.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/node_modules/handlebars/dist/handlebars.min.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/init.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/sidebar.js",
+      "query_params": [
+        "v"
+      ]
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "timewall.io",
+      "path": "/js/jquery-ui.js",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "fetch",
+      "host": "ajax.timewall.io",
+      "path": "/mailbox/unread-count",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "v2.timewall.io",
+      "path": "/prod/bundle.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "document",
+      "host": "v2.timewall.io",
+      "path": "/s/f",
+      "query_params": [
+        "p",
+        "t"
+      ]
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "fetch",
+      "host": "ajax.timewall.io",
+      "path": "/special-tasks/access",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "fetch",
+      "host": "ajax.timewall.io",
+      "path": "/wallet",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "fetch",
+      "host": "ajax.timewall.io",
+      "path": "/gifts/has-gift",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "fetch",
+      "host": "ajax.timewall.io",
+      "path": "/mailbox/unread",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "image",
+      "host": "timewall.io",
+      "path": "/featured",
+      "query_params": [
+        "iframe"
+      ]
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "v2.timewall.io",
+      "path": "/bhve.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "",
+      "path": "https://timewall.io/2dbb95e0-9def-4538-ae93-5b36e8e1c4d5",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "xhr",
+      "host": "timewall.io",
+      "path": "/games/list",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "v2.timewall.io",
+      "path": "/s/b/270a9d954e03a1994ea62bf3ae6e2e82.647c4875ff26731f2ff5f599b4f38e3b42a5cacfaf50e2db5ed4213ea4137d4d.js",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "script",
+      "host": "",
+      "path": "https://v2.timewall.io/b1757e43-a49b-4da9-bb77-43ac14d873d1",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "fetch",
+      "host": "v2.timewall.io",
+      "path": "/collect",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "xhr",
+      "host": "timewall.io",
+      "path": "/users/verisoul-auth",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 204,
+      "type": "fetch",
+      "host": "v2.timewall.io",
+      "path": "/s/c",
+      "query_params": [
+        "p"
+      ]
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "fetch",
+      "host": "api.timewall.io",
+      "path": "/get-surveys",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "fetch",
+      "host": "timewall.io",
+      "path": "/users/tawelwejqwejjqkyrad1dt",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 204,
+      "type": "xhr",
+      "host": "timewall.io",
+      "path": "/cdn-cgi/rum",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "fetch",
+      "host": "v2.timewall.io",
+      "path": "/refresh",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "xhr",
+      "host": "ajax.timewall.io",
+      "path": "/tasks/active-session",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "xhr",
+      "host": "ajax.timewall.io",
+      "path": "/clicks",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "xhr",
+      "host": "ajax.timewall.io",
+      "path": "/special-tasks/click",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "xhr",
+      "host": "ajax.timewall.io",
+      "path": "/clicks",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "xhr",
+      "host": "ajax.timewall.io",
+      "path": "/campaigns",
+      "query_params": []
+    },
+    {
+      "method": "POST",
+      "status": 200,
+      "type": "fetch",
+      "host": "ajax.timewall.io",
+      "path": "/wallet",
+      "query_params": []
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "type": "image",
+      "host": "timewall.io",
+      "path": "/images/no-image_offers.png",
+      "query_params": []
+    }
+  ],
+  "network_summary": [
+    "GET https://timewall.io/2dbb95e0-9def-4538-ae93-5b36e8e1c4d5",
+    "GET https://v2.timewall.io/b1757e43-a49b-4da9-bb77-43ac14d873d1",
+    "GET timewall.io/cdn-cgi/challenge-platform/h/g/scripts/jsd/17ee31ac63b7/main.js",
+    "GET timewall.io/cdn-cgi/challenge-platform/scripts/jsd/main.js",
+    "GET timewall.io/css/bootstrap-multiselect.css",
+    "GET timewall.io/css/datatables.min.css",
+    "GET timewall.io/css/flags/flags.css",
+    "GET timewall.io/css/fonts/mdi_fonts.css",
+    "GET timewall.io/css/fonts/roboto_base64.css",
+    "GET timewall.io/css/fonts/sourceCodePro_base64.css",
+    "GET timewall.io/css/jquery-ui.css",
+    "GET timewall.io/css/main.css",
+    "GET timewall.io/css/materialdesignicons.css",
+    "GET timewall.io/css/node_modules/select2/dist/css/select2.min.css",
+    "GET timewall.io/css/node_modules/uikit/dist/css/uikit.min.css",
+    "GET timewall.io/css/plugins/select2.min.css",
+    "GET timewall.io/css/plugins/style_switcher.min.css",
+    "GET timewall.io/css/themes/themes_combined.min.css",
+    "GET timewall.io/css/vendor/select2/select2.min.css",
+    "GET timewall.io/featured",
+    "GET timewall.io/images/no-image_offers.png",
+    "GET timewall.io/js/bootstrap-multiselect.js",
+    "GET timewall.io/js/bootstrap.bundle-4.5.2.min.js",
+    "GET timewall.io/js/common.js",
+    "GET timewall.io/js/init.js",
+    "GET timewall.io/js/jquery-2.2.4.min.js",
+    "GET timewall.io/js/jquery-ui.js",
+    "GET timewall.io/js/lite-table.js",
+    "GET timewall.io/js/node_modules/handlebars/dist/handlebars.min.js",
+    "GET timewall.io/js/node_modules/select2/dist/js/select2.min.js",
+    "GET timewall.io/js/notify.js",
+    "GET timewall.io/js/scutum_common.js",
+    "GET timewall.io/js/sidebar.js",
+    "GET timewall.io/js/style_switcher.js",
+    "GET timewall.io/js/uikit.js",
+    "GET timewall.io/js/vendor.min.js",
+    "GET timewall.io/js/vendor/loadjs.min.js",
+    "GET timewall.io/js/vendor/polyfills.min.js",
+    "GET timewall.io/js/vendor/select2/select2.min.js",
+    "GET timewall.io/js/views/components/buttons.js",
+    "GET timewall.io/js/views/components/overlay.min.js",
+    "GET timewall.io/users/login",
+    "GET timewall.io/users/session-check",
+    "GET v2.timewall.io/bhve.js",
+    "GET v2.timewall.io/prod/bundle.js",
+    "GET v2.timewall.io/s/b/270a9d954e03a1994ea62bf3ae6e2e82.647c4875ff26731f2ff5f599b4f38e3b42a5cacfaf50e2db5ed4213ea4137d4d.js",
+    "GET v2.timewall.io/s/f",
+    "POST ajax.timewall.io/campaigns",
+    "POST ajax.timewall.io/clicks",
+    "POST ajax.timewall.io/gifts/has-gift",
+    "POST ajax.timewall.io/mailbox/unread",
+    "POST ajax.timewall.io/mailbox/unread-count",
+    "POST ajax.timewall.io/special-tasks/access",
+    "POST ajax.timewall.io/special-tasks/click",
+    "POST ajax.timewall.io/tasks/active-session",
+    "POST ajax.timewall.io/wallet",
+    "POST api.timewall.io/get-surveys",
+    "POST timewall.io/cdn-cgi/challenge-platform/h/g/jsd/oneshot/17ee31ac63b7/0.5940453028236111:1797447940:TcfA7sj3uaZoeNyZ01y88csVCikCrEiGmbtWmklaa6I/a6b054f4bab3240e",
+    "POST timewall.io/cdn-cgi/rum",
+    "POST timewall.io/games/list",
+    "POST timewall.io/users/tawelwejqwejjqkyrad1dt",
+    "POST timewall.io/users/verisoul-auth",
+    "POST v2.timewall.io/collect",
+    "POST v2.timewall.io/refresh",
+    "POST v2.timewall.io/s/c"
+  ]
+}

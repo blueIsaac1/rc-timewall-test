@@ -13,7 +13,7 @@ Escopo atual: **mapear o iframe do timewall.io, só lendo** (sem clicar em ofert
 | `tests/test_timewall_taskwall.py` | 3 | ✅ | Abre `/pt/taskwall` com a sessão e mapeia os botões |
 | `tests/test_taskwall_routes.py` | 3b | ✅ | Percorre as rotas do taskwall e a rede |
 | `tests/test_pof_click_offer.py` | 4 | ✅ legado | Prova de conceito antiga: clica em COMEÇAR e registra a aba do CPX (fora do escopo atual, não evoluir) |
-| `tests/test_iframe_exploration.py` | 5 | 🆕 reescrito, aguarda a 1ª rodada com sessão válida | Mapeia o iframe do timewall.io só lendo e grava `artifacts/screenshots/iframe_mapping.json` |
+| `tests/test_iframe_exploration.py` | 5 | ✅ validado ao vivo em 2026-12-16 | Mapeia o iframe do timewall.io só lendo e grava `artifacts/screenshots/iframe_mapping.json` |
 | `tests/analyze_taskwall.py` | — | ✅ | Analisa o HTML salvo do taskwall |
 
 Código comum: `config.py` (caminhos absolutos a partir da raiz, URLs, seletores) e `tests/helpers/session.py` (`open_context`, `close_context`, `ensure_dirs`, `session_expired`).
@@ -84,9 +84,21 @@ selectors_iframe = {
     "payout_button": "button, [role='button'], .payout-button",
 }
 
+## 🧩 Iframe do timewall (Fase 5, 2026-12-16)
+- Frame: `timewall.io/featured?iframe`, dentro de `rollercoin.com/pt/iframe`. App em jQuery + UIkit, com templates Handlebars.
+- **Página featured:** bloco de click (Campaign ID, recompensa em RLT, duração em s, link VIEW com `target=_blank`) e 3 carrosséis: Surveys (15), Tasks (30) e Games (15).
+- **Menu:** /featured, /buy-points, /surveys, /tasks, /clicks, /games, /bonus-clicks, /daily-streak, /ladder, /vip, /special-tasks, /history, /withdraw, /profiles, /mailbox.
+- **Seletores confirmados:** os 18 de `config.SELECTORS` (click_*, carousel_*, survey_*, game_*, task_*).
+- **Rede (leitura):**
+  - `ajax.timewall.io`: campaigns, clicks, wallet, tasks/active-session, special-tasks/*, mailbox/*, gifts/has-gift.
+  - `api.timewall.io`: get-surveys.
+  - `timewall.io`: games/list e users/session-check.
+- **Anti-bot presente:** Cloudflare challenge-platform (jsd), `users/verisoul-auth` (Verisoul, detecção de conta falsa/bot) e `v2.timewall.io` (`bhve.js`, `/collect`, `/s/c`, coleta de comportamento). Isso reforça a conclusão do relatório.
+- O conteúdo carrega depois do networkidle: o script espera o click sair de "Loading Click..." e os placeholders de task sumirem antes de salvar.
+
 ## 🔐 Sessão
 - Fica em `artifacts/storage_state.json`, ignorada pelo git (`storage_state*`). **Nunca commitar.** Tem cookies e token reais.
-- O token de acesso fica no localStorage (`token`/`refreshToken`) e expira. Em 2026-12-16 a sessão trazida da outra máquina já estava expirada: a Fase 5 parou no redirect para `/sign-in`.
+- O token de acesso fica no localStorage (`token`/`refreshToken`) e expira. Em 2026-12-16 a sessão trazida da outra máquina estava expirada e foi renovada no mesmo dia.
 - Renovar: `python tests/test_timewall_with_session.py`. O login é manual, com o código por e-mail, e depois é preciso apertar ENTER no terminal.
 
 ## 🚧 Limites do projeto
@@ -95,17 +107,15 @@ selectors_iframe = {
 - A rede é registrada sem corpo, sem headers e sem valores de query string.
 
 ## 💡 Próximos passos
-1. Renovar a sessão (`test_timewall_with_session.py`).
-2. Rodar `python tests/test_iframe_exploration.py` e revisar `iframe_mapping.json` (ofertas, abas, botões, seletores, rede).
-3. Atualizar `config.SELECTORS` e `tests/helpers/selectors.py` só com os seletores confirmados (`found: true`).
-4. Documentar no `relatorio_viabilidade.md` a estrutura do iframe: tipos de oferta, campos e endpoints de leitura.
+1. Mapear, também só lendo, as outras seções do menu (/surveys, /tasks, /games, /clicks), reaproveitando `open_context` e `sanitize_url`.
+2. Documentar no `relatorio_viabilidade.md` a estrutura do iframe: tipos de oferta, campos e endpoints de leitura.
 
 ## 📜 Histórico
 1. **Fase 1:** setup do Playwright. O iframe redireciona para o login.
 2. **Fase 2:** login manual com a conta de teste e sessão salva.
 3. **Fase 3:** `/pt/taskwall`, com a estrutura das ofertas e das rotas.
 4. **Fase 4:** clique em COMEÇAR abre o CPX Research numa nova aba (prova de conceito antiga).
-5. **Fase 5:** o script original estava corrompido. Foi reescrito em 2026-12-16 como mapeador só de leitura e aguarda sessão válida.
+5. **Fase 5:** o script original estava corrompido. Foi reescrito em 2026-12-16 como mapeador só de leitura e validado ao vivo: 18 seletores confirmados e inventário de click, surveys, tasks e games.
 
 ## 🛠️ Comandos
 ```powershell

@@ -3,7 +3,7 @@ Fase 5 — Mapeamento do iframe do Timewall (somente leitura)
 
 Abre o timewall com a sessão salva, localiza o frame do timewall.io e registra:
 - HTML e screenshot da página e do iframe;
-- inventário das ofertas (título, duração, recompensa, Campaign ID, classes do card);
+- inventário por tipo: click (Campaign ID, recompensa, duração), surveys, games, tasks, carrosséis e menu;
 - inventário de botões e links (texto, classes, visível, habilitado);
 - quais seletores de config.SELECTORS batem;
 - requisições de rede do timewall.io (método, host, caminho, nomes dos parâmetros, status, tipo).
@@ -28,64 +28,69 @@ FRAME_WAIT_SECONDS = 30
 SETTLE_MS = 5000
 MAX_BUTTONS = 60
 OUTPUT_JSON = os.path.join(SCREENSHOTS_DIR, "iframe_mapping.json")
+CONTENT_WAIT_MS = 20000
+CONTENT_READY_JS = """() => {
+  const t = document.querySelector('.click-campaign-card .click-title');
+  const clickReady = !t || !/Loading/i.test(t.innerText);
+  const skeletons = [...document.querySelectorAll('.featured-task-card-skeleton')]
+    .filter(el => el.offsetWidth || el.offsetHeight).length;
+  return clickReady && skeletons === 0;
+}"""
 
-# Coleta no DOM do iframe, só leitura: acha o menor container de cada
-# "Campaign ID" (ou de classes de card) e extrai texto e atributos.
+# Coleta no DOM do iframe, só leitura, por tipo de oferta da página featured.
+# Recebe config.SELECTORS; não clica, só lê texto e atributos.
 OFFERS_JS = r"""
-() => {
-  const textOf = el => (el.innerText || "").trim();
-  const seen = new Set();
-  const cards = [];
+(S) => {
+  const txt = el => (el && el.innerText || "").trim() || null;
+  const one = (root, sel) => txt(root.querySelector(sel));
+  const visible = el => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
 
-  const addCard = el => {
-    if (!el || seen.has(el)) return;
-    seen.add(el);
-    const text = textOf(el);
-    if (!text) return;
-    const lines = text.split("\n").map(s => s.trim()).filter(Boolean);
-    const pick = re => { const m = text.match(re); return m ? m[1].trim() : null; };
-    const buttons = [...el.querySelectorAll("button, a, [role='button']")]
-      .map(b => textOf(b)).filter(Boolean);
-    cards.push({
-      tag: el.tagName.toLowerCase(),
-      classes: el.className && el.className.baseVal === undefined ? el.className : "",
-      title: lines[0] || null,
-      duration: pick(/(\d+\s*(?:sec|seg|s|min)\b)/i),
-      reward: pick(/([\d.,]+\s*(?:RLT|RST|pts?|points?|coins?))/i),
-      campaign_id: pick(/Campaign ID:?\s*([\w-]+)/i),
-      buttons,
-      lines: lines.slice(0, 8),
+  const cards = (cardSel, fields) => [...document.querySelectorAll(cardSel)]
+    .filter(el => !/skeleton/.test(el.className))
+    .map(el => {
+      const o = { visible: visible(el) };
+      for (const [k, sel] of Object.entries(fields)) o[k] = one(el, sel);
+      return o;
     });
+
+  const click = document.querySelector(S.click_card);
+  const view = click && click.querySelector("a.click-view-btn");
+  const clickInfo = click ? {
+    title: one(document, S.click_title),
+    campaign_id: one(document, S.click_campaign_id),
+    reward: one(document, S.click_reward),
+    duration_sec: one(document, S.click_duration),
+    view_button_present: !!view,
+    view_button_target: view ? view.getAttribute("target") : null,
+    unavailable_visible: !!document.querySelector(S.clicks_unavailable)
+      && visible(document.querySelector(S.clicks_unavailable)),
+  } : null;
+
+  const carousels = [...document.querySelectorAll(S.carousel_section)].map(c => ({
+    title: one(c, ".carousel-title"),
+    items: c.querySelectorAll(".swiper-slide").length,
+  }));
+
+  // Menu lateral: seções do timewall (só caminho, sem query)
+  const menu = [...document.querySelectorAll("a[href]")]
+    .map(a => ({ text: txt(a), href: a.getAttribute("href") }))
+    .filter(m => m.text && m.text.length < 40 && /^\/[a-z]/i.test(m.href || ""))
+    .map(m => ({ text: m.text, path: m.href.split("?")[0] }))
+    .filter((m, i, arr) => arr.findIndex(x => x.path === m.path && x.text === m.text) === i);
+
+  return {
+    title: document.title,
+    click: clickInfo,
+    carousels,
+    surveys: cards(S.survey_card, { points: ".featured-survey-card-points-value",
+                                    time: ".featured-survey-card-time" }),
+    games: cards(S.game_card, { title: ".featured-game-card-title",
+                                points: ".featured-game-card-points",
+                                platform: ".featured-game-card-platform" }),
+    tasks: cards(S.task_card, { title: ".featured-task-card-title",
+                                points: ".featured-task-card-points" }),
+    menu,
   };
-
-  // 1) Containers de "Campaign ID": sobe até o ancestral que tem botão/link
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while (walker.nextNode()) {
-    if (!/Campaign ID/i.test(walker.currentNode.nodeValue)) continue;
-    let el = walker.currentNode.parentElement;
-    while (el && el !== document.body && !el.querySelector("button, a, [role='button']")) {
-      el = el.parentElement;
-    }
-    addCard(el);
-  }
-
-  // 2) Fallback por classe, quando não há "Campaign ID" no texto
-  if (cards.length === 0) {
-    const candidates = [...document.querySelectorAll("[class]")].filter(el =>
-      /(campaign|offer|task|card)/i.test(String(el.className)));
-    // fica só com os menores (sem outro candidato dentro)
-    candidates
-      .filter(el => !candidates.some(o => o !== el && el.contains(o)))
-      .slice(0, 80)
-      .forEach(addCard);
-  }
-
-  const tabs = [...document.querySelectorAll("[role='tab'], nav a, nav button, [class*='tab']")]
-    .map(t => ({ text: textOf(t), classes: String(t.className || ""),
-                 selected: t.getAttribute("aria-selected") }))
-    .filter(t => t.text && t.text.length < 60);
-
-  return { title: document.title, url: location.href, cards, tabs };
 }
 """
 
@@ -123,26 +128,26 @@ def check_selectors(frame):
     return results
 
 
+BUTTONS_JS = """(max) => {
+  const els = [...document.querySelectorAll("button, [role='button'], a")];
+  return { total: els.length, items: els.slice(0, max).map(el => ({
+    tag: el.tagName.toLowerCase(),
+    text: (el.innerText || "").trim().slice(0, 60),
+    classes: String(el.className || "").slice(0, 120),
+    href: el.tagName === "A" ? el.getAttribute("href") : null,
+    visible: !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length),
+    enabled: !el.disabled && el.getAttribute("aria-disabled") !== "true",
+  })) };
+}"""
+
+
 def list_buttons(frame):
-    items = []
-    locator = frame.locator("button, [role='button'], a")
-    total = locator.count()
-    for i in range(min(total, MAX_BUTTONS)):
-        el = locator.nth(i)
-        try:
-            info = el.evaluate(
-                "el => ({tag: el.tagName.toLowerCase(), text: (el.innerText || '').trim().slice(0, 60),"
-                " classes: String(el.className || '').slice(0, 120),"
-                " href: el.tagName === 'A' ? el.getAttribute('href') : null})"
-            )
-            info["visible"] = el.is_visible()
-            info["enabled"] = el.is_enabled()
-            if info.get("href"):
-                info["href"] = sanitize_url(info["href"])
-            items.append(info)
-        except Exception as e:
-            items.append({"index": i, "error": str(e)[:200]})
-    return {"total": total, "items": items}
+    """Uma única leitura em JS (o slow_mo pesa em cada chamada do Playwright)."""
+    result = frame.evaluate(BUTTONS_JS, MAX_BUTTONS)
+    for item in result["items"]:
+        if item["href"]:
+            item["href"] = sanitize_url(item["href"])
+    return result
 
 
 def run_iframe_exploration():
@@ -185,16 +190,20 @@ def run_iframe_exploration():
                 except Exception:
                     print("[AVISO] networkidle não veio em 15s; seguindo com o que carregou.")
                 page.wait_for_timeout(2000)
+                try:  # espera o click e os carrosséis saírem do placeholder antes de salvar
+                    frame.wait_for_function(CONTENT_READY_JS, timeout=CONTENT_WAIT_MS)
+                except Exception:
+                    print("[AVISO] Conteúdo ainda carregando (click/tasks); salvando o que há.")
 
                 with open(os.path.join(SCREENSHOTS_DIR, "iframe_content.html"), "w", encoding="utf-8") as f:
                     f.write(frame.content())
                 frame.frame_element().screenshot(path=os.path.join(SCREENSHOTS_DIR, "15_iframe_content.png"))
 
-                dom = frame.evaluate(OFFERS_JS)
-                print(f"[INFO] Ofertas encontradas: {len(dom['cards'])} | abas: {len(dom['tabs'])}")
-                for c in dom["cards"][:15]:
-                    print(f"  - {c['title']!r} | duração={c['duration']} | recompensa={c['reward']} "
-                          f"| campaign_id={c['campaign_id']} | botões={c['buttons']}")
+                dom = frame.evaluate(OFFERS_JS, SELECTORS)
+                print(f"[INFO] Click: {dom['click']}")
+                print(f"[INFO] Carrosséis: {dom['carousels']}")
+                print(f"[INFO] Surveys: {len(dom['surveys'])} | games: {len(dom['games'])} "
+                      f"| tasks: {len(dom['tasks'])} | itens de menu: {len(dom['menu'])}")
 
                 print("[INFO] Seletores do config.SELECTORS no iframe:")
                 selectors = check_selectors(frame)
@@ -206,8 +215,12 @@ def run_iframe_exploration():
                     "frames": frames,
                     "timewall_frame": sanitize_url(frame.url),
                     "frame_title": dom["title"],
-                    "tabs": dom["tabs"],
-                    "offers": dom["cards"],
+                    "click": dom["click"],
+                    "carousels": dom["carousels"],
+                    "surveys": dom["surveys"],
+                    "games": dom["games"],
+                    "tasks": dom["tasks"],
+                    "menu": dom["menu"],
                     "selectors": selectors,
                     "buttons": buttons,
                 }

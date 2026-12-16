@@ -46,7 +46,7 @@ Os arquivos `tests/*.py` são scripts de exploração, não testes do pytest. Ro
 
 | Caminho | Conteúdo | No git? |
 |---------|----------|---------|
-| `artifacts/screenshots/` | PNG, HTML e JSON de cada fase (ex.: `iframe_mapping.json`) | sim |
+| `artifacts/screenshots/` | PNG, HTML e JSON de cada fase (ex.: `iframe_mapping.json`) | sim, menos o `iframe_content.html` (tem CSRF/JWT) |
 | `artifacts/videos/` | Vídeos das execuções | não |
 | `artifacts/traces/` | Traces do Playwright (`playwright show-trace <zip>`) | não |
 | `artifacts/storage_state.json` | Sessão de login | **nunca** |

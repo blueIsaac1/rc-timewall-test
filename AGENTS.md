@@ -17,7 +17,7 @@ Exploração com Playwright do timewall do RollerCoin, só com conta de teste e 
 ## Segurança
 - `artifacts/storage_state.json` (e qualquer `storage_state*`) **nunca** vai para o git. Tem cookies e token reais.
 - Não copiar token, cookie nem e-mail da conta para documentação.
-- Vídeos e traces ficam fora do git.
+- Vídeos, traces e `artifacts/screenshots/iframe_content.html` (tem CSRF e JWT da sessão) ficam fora do git. Antes de commitar um HTML novo, procure tokens nele.
 
 ## Ambiente
 ```powershell

@@ -17,3 +17,5 @@ videos/
 traces/
 # Sessao de login do Playwright (cookies reais) - nunca commitar
 storage_state*
+# HTML do iframe: contem CSRF e JWT da sessao - nunca commitar
+artifacts/screenshots/iframe_content.html

@@ -26,15 +26,29 @@ TRACES_DIR = str(BASE_DIR / "artifacts" / "traces")
 # Sessão de login salva (cookies reais): ignorada pelo git, nunca commitar
 STORAGE_STATE_PATH = str(BASE_DIR / "artifacts" / "storage_state.json")
 
-# Seletores do timewall (serão ajustados após inspeção real)
+# Seletores do iframe do timewall (timewall.io/featured), confirmados em
+# artifacts/screenshots/iframe_mapping.json (2026-12-16). Só para leitura: nunca clicar.
 SELECTORS = {
-    "campaign_card": ".campaign-card, .offer-card, [data-testid='campaign-card']",
-    "view_button": "button:has-text('VIEW'), button:has-text('Ver'), [data-testid='view-button']",
-    "duration_text": "text=5 sec, text=seg, .duration, [data-testid='duration']",
-    "reward_text": "text=RLT, .reward, [data-testid='reward']",
-    "campaign_id": "text=Campaign ID:, [data-testid='campaign-id']",
-    "timewall_logo": "img[alt*='timewall'], img[alt*='Timewall'], .timewall-logo",
-    "disclaimer": ".disclaimer, .disclaimer-text",
+    # Bloco de clicks (anúncio pago por visualização)
+    "click_card": ".click-campaign-card",
+    "click_title": ".click-campaign-card .click-title",
+    "click_campaign_id": ".click-campaign-card .clickAdId",
+    "click_reward": ".click-campaign-card .click-rate-text",
+    "click_duration": ".click-campaign-card .clickTimer",
+    "click_view_button": ".click-campaign-card a.click-view-btn",
+    "clicks_unavailable": ".clicks-not-available",
+    # Carrosséis da página featured
+    "carousel_section": ".carousel-section",
+    "carousel_title": ".carousel-section .carousel-title",
+    "survey_card": ".featured-survey-card",
+    "survey_points": ".featured-survey-card-points-value",
+    "survey_time": ".featured-survey-card-time",
+    "game_card": ".featured-game-card",
+    "game_title": ".featured-game-card-title",
+    "game_points": ".featured-game-card-points",
+    "task_card": ".featured-task-card",
+    "task_title": ".featured-task-card-title",
+    "task_points": ".featured-task-card-points",
 }
 
 # Mensagem exibida ao usuário durante a pausa para login
