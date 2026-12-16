@@ -14,9 +14,11 @@ Escopo atual: **mapear o iframe do timewall.io, só lendo** (sem clicar em ofert
 | `tests/test_taskwall_routes.py` | 3b | ✅ | Percorre as rotas do taskwall e a rede |
 | `tests/test_pof_click_offer.py` | 4 | ✅ legado | Prova de conceito antiga: clica em COMEÇAR e registra a aba do CPX (fora do escopo atual, não evoluir) |
 | `tests/test_iframe_exploration.py` | 5 | ✅ validado ao vivo em 2026-12-16 | Mapeia o iframe do timewall.io só lendo e grava `artifacts/screenshots/iframe_mapping.json` |
+| `tests/test_timewall_sections.py` | 6 | 🆕 validado offline; aguarda rodada ao vivo (rede caiu em 2026-12-16) | Mapeia /surveys, /tasks e /games só lendo, grava `timewall_<secao>_mapping.json`; recusa /clicks e /bonus-clicks |
+
 | `tests/analyze_taskwall.py` | — | ✅ | Analisa o HTML salvo do taskwall |
 
-Código comum: `config.py` (caminhos absolutos a partir da raiz, URLs, seletores) e `tests/helpers/session.py` (`open_context`, `close_context`, `ensure_dirs`, `session_expired`).
+Código comum: `config.py` (caminhos absolutos a partir da raiz, URLs, seletores) e `tests/helpers/session.py` (`open_context`, `close_context`, `ensure_dirs`, `session_expired`) e `tests/helpers/timewall.py` (`sanitize_url`, `wait_timewall_frame`, `list_buttons`, `network_collector`).
 
 ## 🔍 Descobertas Críticas (Máximo de Contexto)
 
@@ -107,7 +109,7 @@ selectors_iframe = {
 - A rede é registrada sem corpo, sem headers e sem valores de query string.
 
 ## 💡 Próximos passos
-1. Mapear, também só lendo, as outras seções do menu (/surveys, /tasks, /games, /clicks), reaproveitando `open_context` e `sanitize_url`.
+1. Rodar `python tests/test_timewall_sections.py` (Fase 6) e revisar os `timewall_<secao>_mapping.json`. A aba Clicks fica fora: é anúncio pago por visualização.
 2. Documentar no `relatorio_viabilidade.md` a estrutura do iframe: tipos de oferta, campos e endpoints de leitura.
 
 ## 📜 Histórico
